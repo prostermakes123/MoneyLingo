@@ -56,6 +56,12 @@
     padding-inline: 1.25rem;
   }
 
+  .card {
+    border: 2px solid var(--color-line);
+    border-radius: 1.5rem;
+    background: #fff;
+  }
+
   /* The pressable look: a solid lower edge that flattens when pushed. */
   .btn {
     display: inline-flex;
@@ -66,6 +72,7 @@
     padding: 0.625rem 1.5rem;
     border-radius: 1rem;
     font-weight: 700;
+    text-align: center;
     cursor: pointer;
     transition:
       transform 80ms ease-out,

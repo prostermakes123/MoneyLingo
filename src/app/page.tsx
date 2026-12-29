@@ -5,7 +5,7 @@ import { TownScene } from "@/components/town-scene";
 import { TryQuestions } from "@/components/try-questions";
 import { UnitIcon } from "@/components/unit-icon";
 import { brand } from "@/config/brand";
-import { units } from "@/content";
+import { path } from "@/content";
 
 export default function HomePage() {
   return (
@@ -18,8 +18,8 @@ export default function HomePage() {
             sign-up.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="#try" className="btn btn-primary">Try a question</a>
-            <Link href="/curriculum" className="btn btn-quiet">See all 120 lessons</Link>
+            <Link href="/learn" className="btn btn-primary">Start learning</Link>
+            <a href="#try" className="btn btn-quiet">Try a question</a>
           </div>
         </div>
         <div className="relative mt-4">
@@ -48,7 +48,7 @@ export default function HomePage() {
               after every fifth lesson, and each unit ends in a challenge.
             </p>
             <ol className="mt-10 space-y-3">
-              {units.map((unit) => (
+              {path.map((unit) => (
                 <li key={unit.slug}>
                   <Link
                     href={`/curriculum#${unit.slug}`}
@@ -65,8 +65,7 @@ export default function HomePage() {
             </ol>
           </div>
           <div>
-            <h3 className="mb-6 text-center text-xl">First stretch: {units[0].sections[0].title.toLowerCase()}</h3>
-            <SectionPath unit={units[0]} section={0} start={1} />
+            <SectionPath unit={path[0]} section={0} />
           </div>
         </div>
       </section>

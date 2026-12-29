@@ -1,4 +1,5 @@
 import type { Unit } from "../schema";
+import { section1 } from "./unit-1-section-1";
 
 export const unit1: Unit = {
   slug: "money-basics",
@@ -7,16 +8,7 @@ export const unit1: Unit = {
   color: "#43C900",
   icon: "wallet",
   sections: [
-    {
-      title: "Money and how it moves",
-      lessons: [
-        { slug: "what-is-money", title: "What Is Money?" },
-        { slug: "why-do-we-use-money", title: "Why Do We Use Money?" },
-        { slug: "the-history-of-money", title: "The History of Money" },
-        { slug: "how-money-moves-through-the-economy", title: "How Money Moves Through the Economy" },
-        { slug: "needs-vs-wants", title: "Needs vs. Wants" },
-      ],
-    },
+    section1,
     {
       title: "Income meets budget",
       lessons: [

@@ -13,12 +13,31 @@ export const questionSchema = z
   })
   .refine((q) => q.answer < q.choices.length, "answer must point at a choice");
 
+export const activitySchema = z.discriminatedUnion("kind", [
+  // Put each item in the right group. `bucket` is an index into `buckets`.
+  z
+    .object({
+      kind: z.literal("sort"),
+      prompt: text,
+      buckets: z.array(text).min(2).max(3),
+      items: z.array(z.object({ text, bucket: z.number().int().nonnegative(), why: text })).min(3),
+    })
+    .refine((a) => a.items.every((item) => item.bucket < a.buckets.length), "bucket must point at a group"),
+  // Make a choice and see what happens. There's no single right answer.
+  z.object({
+    kind: z.literal("scenario"),
+    prompt: text,
+    choices: z.array(z.object({ text, outcome: text })).min(2).max(4),
+  }),
+]);
+
 export const lessonContentSchema = z.object({
   minutes: z.number().int().min(3).max(5),
   objectives: z.array(text).min(1),
   explanation: z.array(text).min(1),
   vocabulary: z.array(z.object({ term: text, meaning: text })).min(1),
   example: z.object({ title: text, body: text }),
+  activity: activitySchema,
   questions: z.array(questionSchema).min(3),
 });
 
@@ -47,5 +66,7 @@ export const unitSchema = z.object({
 });
 
 export type Question = z.infer<typeof questionSchema>;
-export type Lesson = z.infer<typeof lessonSchema>;
+export type Activity = z.infer<typeof activitySchema>;
+export type LessonContent = z.infer<typeof lessonContentSchema>;
+export type Section = z.infer<typeof sectionSchema>;
 export type Unit = z.infer<typeof unitSchema>;

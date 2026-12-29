@@ -16,4 +16,6 @@ No environment variables are needed.
 - `src/content/units/`: one file per unit. Array order is lesson order.
 - `src/content/schema.ts`: the shape every lesson and question must have
 
-Lesson slugs will be the key for saved progress, so don't change one after release.
+Progress lives in the browser's local storage (`src/lib/progress.ts`), keyed by lesson slug, so don't change a slug after release.
+
+To add a lesson, give its record a `content` object. It then unlocks on the path by itself. `unit-1-section-1.ts` is the example to follow.

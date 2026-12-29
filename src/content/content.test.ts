@@ -1,7 +1,9 @@
 import { expect, test } from "vitest";
-import { lessonNumber, lessons, units } from ".";
+import { stopContent, stops, units } from ".";
 import { sampleQuestions } from "./samples";
 import { questionSchema, unitSchema } from "./schema";
+
+const lessons = stops.filter((stop) => stop.number !== null);
 
 test("six units of 20 lessons, in the curriculum's order", () => {
   expect(units).toHaveLength(6);
@@ -10,16 +12,24 @@ test("six units of 20 lessons, in the curriculum's order", () => {
     expect(unit.sections.flatMap((s) => s.lessons)).toHaveLength(20);
   }
   expect(lessons).toHaveLength(120);
-  expect(lessons[0].title).toBe("What Is Money?");
+  expect(lessons[0]).toMatchObject({ title: "What Is Money?", number: 1 });
   expect(lessons[59].title).toBe("The Borrowing Decision Challenge");
-  expect(lessons[119].title).toBe("Your Financial Future Capstone");
+  expect(lessons[119]).toMatchObject({ title: "Your Financial Future Capstone", number: 120 });
 });
 
-test("slugs are unique and map to lesson numbers", () => {
-  expect(new Set(lessons.map((l) => l.slug)).size).toBe(120);
-  expect(new Set(units.map((u) => u.slug)).size).toBe(6);
-  expect(lessonNumber("what-is-money")).toBe(1);
-  expect(lessonNumber("your-financial-future-capstone")).toBe(120);
+test("the path adds three checkpoints per unit, with unique slugs", () => {
+  expect(stops).toHaveLength(138);
+  expect(new Set(stops.map((s) => s.slug)).size).toBe(138);
+  expect(stops[5].title).toBe("Checkpoint 1");
+});
+
+test("every ready stop has content, and question ids are unique", () => {
+  const ids = stops.flatMap((stop) => {
+    const found = stopContent(stop.slug);
+    expect(!!found, stop.slug).toBe(stop.ready);
+    return found?.questions.map((q) => q.id) ?? [];
+  });
+  expect(new Set(ids).size).toBe(ids.length);
 });
 
 test("sample questions are valid", () => {

@@ -11,7 +11,7 @@ const icons = {
 };
 
 /** The unit's coin: its colour with a darker lower edge, like the stops on the path. */
-export function UnitIcon({ unit }: { unit: Unit }) {
+export function UnitIcon({ unit }: { unit: Pick<Unit, "color" | "icon"> }) {
   const Icon = icons[unit.icon];
   return (
     <span

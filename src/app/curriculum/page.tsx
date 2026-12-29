@@ -1,12 +1,15 @@
-import { Flag, Trophy } from "lucide-react";
+import { Flag } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { UnitIcon } from "@/components/unit-icon";
-import { lessonNumber, units } from "@/content";
+import { path, stops } from "@/content";
 
 export const metadata: Metadata = {
   title: "Curriculum",
   description: "All six units and 120 lessons, from what money is to a plan for life after high school.",
 };
+
+const ready = stops.filter((stop) => stop.ready && stop.number).length;
 
 export default function CurriculumPage() {
   return (
@@ -14,11 +17,11 @@ export default function CurriculumPage() {
       <h1 className="text-4xl sm:text-5xl">Six units, 120 lessons</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
         Each lesson is planned to take 3 to 5 minutes: a short idea, a real-life example, something to try and a quick
-        quiz. Lessons are still being written, starting with Unit 1.
+        quiz. {ready} of 120 lessons are ready so far, starting with Unit 1.
       </p>
 
       <nav aria-label="Units" className="mt-8 flex flex-wrap gap-3">
-        {units.map((unit, i) => (
+        {path.map((unit, i) => (
           <a
             key={unit.slug}
             href={`#${unit.slug}`}
@@ -29,7 +32,7 @@ export default function CurriculumPage() {
         ))}
       </nav>
 
-      {units.map((unit, i) => (
+      {path.map((unit, i) => (
         <section key={unit.slug} id={unit.slug} aria-labelledby={`${unit.slug}-title`} className="mt-16">
           <div className="flex items-start gap-5">
             <UnitIcon unit={unit} />
@@ -38,29 +41,26 @@ export default function CurriculumPage() {
                 Unit {i + 1}: {unit.title}
               </h2>
               <p className="mt-2 text-muted">{unit.summary}</p>
+              <p className="mt-3">
+                <Link href={`/learn/unit/${unit.slug}`} className="link">Open the Unit {i + 1} path</Link>
+              </p>
             </div>
           </div>
 
           <div className="mt-8 grid gap-x-12 gap-y-10 md:grid-cols-2">
-            {unit.sections.map((section, s) => (
+            {unit.sections.map((section) => (
               <div key={section.title} className="border-l-[6px] pl-5" style={{ borderColor: unit.color }}>
                 <h3 className="text-lg">{section.title}</h3>
                 <ol className="mt-3">
-                  {section.lessons.map((lesson) => (
-                    <li key={lesson.slug} className="flex gap-3 py-1.5">
-                      <span className="w-8 shrink-0 text-right font-bold tabular-nums text-muted">
-                        {lessonNumber(lesson.slug)}
+                  {section.stops.map((stop) => (
+                    <li key={stop.slug} className={`flex gap-3 py-1.5 ${stop.number ? "" : "font-semibold text-navy"}`}>
+                      <span className="flex w-8 shrink-0 items-center justify-end font-bold tabular-nums text-muted">
+                        {stop.number ?? <Flag aria-hidden className="size-5 text-navy" />}
                       </span>
-                      <span>{lesson.title}</span>
+                      <span>{stop.title}</span>
                     </li>
                   ))}
                 </ol>
-                <p className="mt-2 flex items-center gap-3 font-semibold text-navy">
-                  <span className="flex w-8 justify-end">
-                    {s < 3 ? <Flag aria-hidden className="size-5" /> : <Trophy aria-hidden className="size-5" />}
-                  </span>
-                  {s < 3 ? `Checkpoint ${s + 1}` : "Finish the challenge to master the unit"}
-                </p>
               </div>
             ))}
           </div>

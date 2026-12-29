@@ -1,45 +1,101 @@
-import { Flag } from "lucide-react";
-import type { Unit } from "@/content/schema";
+import { Check, Clock, Flag, Lock, Trophy } from "lucide-react";
+import Link from "next/link";
+import type { PathUnit, Stop } from "@/content";
+import type { StopState } from "@/lib/progress";
 
 const STEP = 104;
-const xs = [90, 160, 196, 150, 84, 130];
+const TOP = 72;
+const CENTER = 105;
+const xs = [70, 122, 150, 118, 66, 100];
 
-/** One section drawn as a stretch of road: five lesson stops and its checkpoint. */
-export function SectionPath({ unit, section, start }: { unit: Unit; section: number; start: number }) {
-  const { lessons } = unit.sections[section];
-  const height = STEP * xs.length;
-  const y = (i: number) => i * STEP + STEP / 2;
-  const road = xs
-    .map((x, i) =>
-      i === 0 ? `M${x} ${y(0)}` : `C${xs[i - 1]} ${y(i) - STEP / 2} ${x} ${y(i) - STEP / 2} ${x} ${y(i)}`,
-    )
+const darker = (color: string) => `color-mix(in srgb, ${color} 70%, #142a43)`;
+
+/** One section drawn as a stretch of road. Without `stateOf` it's a plain preview with no links. */
+export function SectionPath({
+  unit,
+  section,
+  stateOf,
+}: {
+  unit: PathUnit;
+  section: number;
+  stateOf?: (stop: Stop) => StopState;
+}) {
+  const { title, stops } = unit.sections[section];
+  const height = TOP + STEP * stops.length;
+  const points = [
+    [CENTER, 0],
+    ...stops.map((_, i) => [xs[i], TOP + i * STEP + STEP / 2]),
+    // The road runs on into the next section, except at the end of the unit.
+    ...(section < 3 ? [[CENTER, height]] : []),
+  ];
+  const road = points
+    .map(([x, y], i) => {
+      if (i === 0) return `M${x} ${y}`;
+      const [px, py] = points[i - 1];
+      const mid = (py + y) / 2;
+      return `C${px} ${mid} ${x} ${mid} ${x} ${y}`;
+    })
     .join("");
-  const edge = `color-mix(in srgb, ${unit.color} 70%, #142a43)`;
 
   return (
-    <div className="relative mx-auto w-full max-w-md" style={{ height }}>
-      <svg width="280" height={height} className="absolute left-0 top-0" aria-hidden="true">
-        <path d={road} fill="none" stroke="#203b56" strokeWidth="34" strokeLinecap="round" />
+    <div className="relative mx-auto w-full max-w-sm" style={{ height }}>
+      <svg width="210" height={height} className="absolute left-0 top-0" aria-hidden="true">
+        <path d={road} fill="none" stroke="#203b56" strokeWidth="34" />
         <path d={road} fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="10 12" opacity=".7" />
       </svg>
+      <h3 className="absolute left-0 top-3 rounded-xl border-2 border-line bg-white px-4 py-2 text-base">{title}</h3>
       <ol>
-        {xs.map((x, i) => {
-          const last = i === lessons.length;
-          return (
-            <li key={x} className="absolute right-0 flex items-center gap-4" style={{ left: x - 32, top: y(i) - 34 }}>
+        {stops.map((stop, i) => {
+          const state = stateOf?.(stop);
+          const closed = state === "locked" || state === "soon";
+          const open = state === "done" || state === "current";
+          const challenge = section === 3 && i === stops.length - 1;
+          const special = stop.number === null || challenge;
+          const fill = closed ? "#dfe7e1" : special ? "#ffc233" : unit.color;
+          const content = (
+            <>
               <span
                 aria-hidden="true"
-                className={`grid size-16 shrink-0 place-items-center text-xl font-extrabold text-navy ${last ? "rounded-2xl" : "rounded-full"}`}
-                style={{
-                  background: last ? "#ffc233" : unit.color,
-                  boxShadow: `0 6px 0 ${last ? "#b98200" : edge}`,
-                }}
+                className={`grid size-16 shrink-0 place-items-center text-xl font-extrabold ${special ? "rounded-2xl" : "rounded-full"} ${closed ? "text-muted" : "text-navy"} ${state === "current" ? "outline-4 outline-offset-4 outline-teal" : ""}`}
+                style={{ background: fill, boxShadow: `0 6px 0 ${closed ? "#b9c7bd" : darker(fill)}` }}
               >
-                {last ? <Flag className="size-7" /> : start + i}
+                {state === "done" ? (
+                  <Check className="size-8" strokeWidth={3.5} />
+                ) : state === "locked" ? (
+                  <Lock className="size-6" />
+                ) : state === "soon" ? (
+                  <Clock className="size-6" />
+                ) : challenge ? (
+                  <Trophy className="size-7" />
+                ) : (
+                  (stop.number ?? <Flag className="size-7" />)
+                )}
               </span>
-              <span className="text-sm font-semibold leading-snug sm:text-base">
-                {last ? "Checkpoint" : lessons[i].title}
+              <span
+                className={`min-w-0 text-sm font-semibold leading-snug wrap-break-word sm:text-base ${closed ? "text-muted" : ""}`}
+              >
+                {stop.title}
+                {state === "done" && <span className="sr-only">, completed</span>}
+                {state === "locked" && <span className="sr-only">, locked</span>}
+                {state === "current" && <span className="block font-bold text-green-ink">Start here</span>}
+                {state === "soon" && <span className="block font-normal">Coming soon</span>}
               </span>
+            </>
+          );
+          const className = "flex items-center gap-4 rounded-2xl";
+          return (
+            <li
+              key={stop.slug}
+              className="absolute right-0"
+              style={{ left: xs[i] - 32, top: TOP + i * STEP + STEP / 2 - 34 }}
+            >
+              {open ? (
+                <Link href={`/learn/lesson/${stop.slug}`} className={className}>
+                  {content}
+                </Link>
+              ) : (
+                <div className={className}>{content}</div>
+              )}
             </li>
           );
         })}

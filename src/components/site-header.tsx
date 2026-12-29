@@ -8,6 +8,7 @@ import { Penny } from "@/components/penny";
 import { brand } from "@/config/brand";
 
 const links = [
+  { href: "/learn", label: "Learn" },
   { href: "/curriculum", label: "Curriculum" },
   { href: "/educators", label: "Educators" },
   { href: "/about", label: "About" },
@@ -48,7 +49,7 @@ export function SiteHeader() {
               key={href}
               href={href}
               onClick={close}
-              aria-current={pathname === href ? "page" : undefined}
+              aria-current={pathname.startsWith(href) ? "page" : undefined}
               className="rounded-xl px-4 py-3 font-semibold text-muted hover:bg-ground hover:text-navy aria-[current=page]:bg-green-wash aria-[current=page]:text-green-ink sm:py-2"
             >
               {label}
