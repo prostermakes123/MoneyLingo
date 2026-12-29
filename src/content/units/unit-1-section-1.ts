@@ -39,7 +39,7 @@ export const section1: Section = {
             id: "what-is-money-1",
             prompt: "What makes something money?",
             choices: [
-              { text: "It's made of metal or paper", why: "Most money today is just numbers in accounts, with no metal or paper at all." },
+              { text: "It's made of metal or paper by a government", why: "Most money today is just numbers in accounts, with no metal or paper at all." },
               { text: "It's rare and hard to find", why: "Plenty of rare things, like a signed poster, can't buy your lunch." },
               { text: "People widely accept it as payment", why: "Acceptance is the key. If people will take it in exchange for things, it works as money." },
             ],
@@ -62,7 +62,7 @@ export const section1: Section = {
               { text: "Reading a price tag", why: "A price tag measures value, which makes money a unit of account." },
               { text: "Keeping $200 for a trip next year", why: "The money holds its worth until the trip, so it's a store of value." },
               { text: "Buying a bus ticket", why: "Buying something uses money as a medium of exchange." },
-              { text: "Splitting a bill with friends", why: "Paying your share uses money as a medium of exchange." },
+              { text: "Splitting a restaurant bill with friends", why: "Paying your share uses money as a medium of exchange." },
             ],
             answer: 1,
           },
@@ -135,7 +135,7 @@ export const section1: Section = {
             choices: [
               { text: "Nobody would want one", why: "Cows are useful, and some societies did use cattle to pay for things. The trouble is spending one." },
               { text: "Cows have no value", why: "They have plenty of value. They're just hard to spend." },
-              { text: "Cows are too common", why: "How common they are isn't the main issue here." },
+              { text: "Cows are too common in most places", why: "How common they are isn't the main issue here." },
               { text: "You can't easily split or carry it", why: "Good money is divisible and portable. You can't get change for half a cow." },
             ],
             answer: 3,
@@ -144,7 +144,7 @@ export const section1: Section = {
             id: "why-money-4",
             prompt: "How does money help a guitar teacher who needs groceries?",
             choices: [
-              { text: "She can teach anyone and spend the pay anywhere", why: "Money separates earning from spending, so the grocer doesn't need guitar lessons." },
+              { text: "She can teach anyone for pay", why: "Money separates earning from spending, so the grocer doesn't need guitar lessons." },
               { text: "The grocer has to take lessons", why: "That would be barter. Money means the grocer doesn't need to want lessons." },
               { text: "Groceries become free", why: "Money makes trading easier, but things still cost something." },
             ],
@@ -201,7 +201,7 @@ export const section1: Section = {
             choices: [
               { text: "You can swap it for gold at any bank", why: "Banks don't do that. The last link between the dollar and gold ended in 1971." },
               { text: "The paper is expensive", why: "A bill costs only cents to print, whatever number is on it." },
-              { text: "The government backs it and people trust and accept it", why: "That's how fiat money works: trust and acceptance, not gold." },
+              { text: "People trust and accept it", why: "That's how fiat money works. The government stands behind it, and people accept it." },
             ],
             answer: 2,
           },
@@ -283,7 +283,7 @@ export const section1: Section = {
             id: "money-moves-3",
             prompt: "What do banks do with much of the money people deposit?",
             choices: [
-              { text: "Lock all of it in a vault", why: "Banks keep only some cash on hand. You can still take your money out." },
+              { text: "Lock all of it in a vault until it's needed", why: "Banks keep only some cash on hand. You can still take your money out." },
               { text: "Send it to the government", why: "Deposits still belong to customers. They aren't taxes." },
               { text: "Lend it to people and businesses", why: "Lending keeps money moving, and the interest borrowers pay is a main way banks earn money." },
             ],
@@ -338,7 +338,7 @@ export const section1: Section = {
             id: "needs-wants-1",
             prompt: "Which of these is a need?",
             choices: [
-              { text: "A video streaming plan", why: "It's entertainment, and you could go without it." },
+              { text: "A video streaming plan with no ads", why: "It's entertainment, and you could go without it." },
               { text: "Designer sunglasses", why: "The designer brand is a want, even if you do need sun protection." },
               { text: "Medicine a doctor prescribed", why: "Your health depends on it, so it's a need." },
             ],

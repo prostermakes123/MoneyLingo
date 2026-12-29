@@ -10,15 +10,15 @@ import { nextStop, stopState, useProgress } from "@/lib/progress";
 
 const stopsIn = (unit: PathUnit) => unit.sections.flatMap((section) => section.stops);
 
-/** A unit's path. With no `slug`, it shows whichever unit the student has reached. */
+/** A unit's path. With no `slug`, it shows the unit with the next lesson, or the last one finished if that isn't ready. */
 export function UnitPath({ path, slug }: { path: PathUnit[]; slug?: string }) {
   const progress = useProgress();
   if (!progress) return <p className="wrap min-h-dvh py-20 text-center text-muted">Loading your path…</p>;
 
   const all = path.flatMap(stopsIn);
   const next = nextStop(all, progress);
-  const found = path.findIndex((unit) => (slug ? unit.slug === slug : stopsIn(unit).some((s) => s.slug === next?.slug)));
-  const index = found === -1 ? path.length - 1 : found;
+  const here = next?.ready ? next : (all.findLast((stop) => stop.slug in progress) ?? all[0]);
+  const index = path.findIndex((unit) => (slug ? unit.slug === slug : stopsIn(unit).includes(here)));
   const unit = path[index];
   const stops = stopsIn(unit);
   const done = stops.filter((stop) => stop.slug in progress).length;
@@ -52,7 +52,7 @@ export function UnitPath({ path, slug }: { path: PathUnit[]; slug?: string }) {
         ) : (
           <p className="mt-5 rounded-2xl bg-green-wash p-4 font-medium">
             {next
-              ? "You've finished every lesson that's ready. More are on the way, and you can replay any stop below."
+              ? "You've finished every lesson that's ready. More are on the way, and you can replay any finished stop."
               : "You've finished the whole course. You can replay any stop below."}
           </p>
         )}

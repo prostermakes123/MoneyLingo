@@ -43,7 +43,8 @@ export const activitySchema = z.discriminatedUnion("kind", [
 ]);
 
 export const lessonContentSchema = z.object({
-  minutes: z.number().int().min(3).max(5),
+  // Lessons take 3 to 5 minutes. Unit challenges can run longer.
+  minutes: z.number().int().min(3).max(10),
   objectives: z.array(text).min(1),
   explanation: z.array(text).min(1),
   vocabulary: z.array(z.object({ term: text, meaning: text })).min(1),
