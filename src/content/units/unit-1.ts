@@ -1,6 +1,7 @@
 import type { Unit } from "../schema";
 import { section1 } from "./unit-1-section-1";
 import { section2 } from "./unit-1-section-2";
+import { section3 } from "./unit-1-section-3";
 
 export const unit1: Unit = {
   slug: "money-basics",
@@ -11,16 +12,7 @@ export const unit1: Unit = {
   sections: [
     section1,
     section2,
-    {
-      title: "Spending on purpose",
-      lessons: [
-        { slug: "fixed-vs-variable-expenses", title: "Fixed vs. Variable Expenses" },
-        { slug: "tracking-your-spending", title: "Tracking Your Spending" },
-        { slug: "building-your-first-budget", title: "Building Your First Budget" },
-        { slug: "opportunity-cost-what-are-you-giving-up", title: "Opportunity Cost: What Are You Giving Up?" },
-        { slug: "smart-spending-decisions", title: "Smart Spending Decisions" },
-      ],
-    },
+    section3,
     {
       title: "Goals and your own budget",
       lessons: [

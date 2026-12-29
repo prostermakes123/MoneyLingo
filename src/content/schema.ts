@@ -29,6 +29,17 @@ export const activitySchema = z.discriminatedUnion("kind", [
     prompt: text,
     choices: z.array(z.object({ text, outcome: text })).min(2).max(4),
   }),
+  // Split all of the income across the categories, covering each one's minimum. Amounts move in $10 steps.
+  z
+    .object({
+      kind: z.literal("allocate"),
+      prompt: text,
+      income: z.number().positive().multipleOf(10),
+      categories: z
+        .array(z.object({ name: text, min: z.number().nonnegative().multipleOf(10), why: text }))
+        .min(3),
+    })
+    .refine((a) => a.categories.reduce((sum, c) => sum + c.min, 0) <= a.income, "minimums must fit the income"),
 ]);
 
 export const lessonContentSchema = z.object({

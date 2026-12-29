@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { ScenarioActivity, SortActivity } from "@/components/activity";
+import { AllocateActivity, ScenarioActivity, SortActivity } from "@/components/activity";
 import { Penny } from "@/components/penny";
 import { ProgressBar } from "@/components/progress-bar";
 import { QuestionCard } from "@/components/question-card";
@@ -131,6 +131,8 @@ export function LessonPlayer({
             </div>
             {content.activity.kind === "sort" ? (
               <SortActivity activity={content.activity} onContinue={advance} />
+            ) : content.activity.kind === "allocate" ? (
+              <AllocateActivity activity={content.activity} onContinue={advance} />
             ) : (
               <ScenarioActivity activity={content.activity} onContinue={advance} />
             )}
