@@ -1,45 +1,85 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { z } from "zod";
-import type { Stop } from "@/content";
+import type { PathUnit, Stop } from "@/content";
 
 /** Finished stops by slug, each with its best first-try score out of 100. */
 export type Progress = Record<string, number>;
 
-const schema = z.record(z.string(), z.number().min(0).max(100));
-const KEY = "learning-progress";
+const SCORES = "learning-progress";
+const DAYS = "learning-days";
+const scoresSchema = z.record(z.string(), z.number().min(0).max(100));
+const daysSchema = z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/));
+
 const listeners = new Set<() => void>();
-// Holds progress for this visit when the browser won't store it.
-let unsaved: string | null = null;
+// Holds values for this visit when the browser won't store them.
+const unsaved = new Map<string, string>();
 
-function read() {
-  if (unsaved) return unsaved;
+function read(key: string) {
+  const held = unsaved.get(key);
+  if (held !== undefined) return held;
   try {
-    return localStorage.getItem(KEY) ?? "{}";
+    return localStorage.getItem(key) ?? "";
   } catch {
-    return "{}";
-  }
-}
-
-export function parseProgress(raw: string): Progress {
-  try {
-    return schema.parse(JSON.parse(raw));
-  } catch {
-    return {};
+    return "";
   }
 }
 
 /** Returns false if the browser refused to store it. */
-export function saveScore(slug: string, score: number): boolean {
-  const progress = parseProgress(read());
-  const raw = JSON.stringify({ ...progress, [slug]: Math.max(score, progress[slug] ?? 0) });
+function write(key: string, value: unknown): boolean {
+  const raw = JSON.stringify(value);
   try {
-    localStorage.setItem(KEY, raw);
-    unsaved = null;
+    localStorage.setItem(key, raw);
+    unsaved.delete(key);
   } catch {
-    unsaved = raw;
+    unsaved.set(key, raw);
   }
   listeners.forEach((notify) => notify());
-  return unsaved === null;
+  return !unsaved.has(key);
+}
+
+function parse<T>(schema: z.ZodType<T>, raw: string, empty: T): T {
+  try {
+    return schema.parse(JSON.parse(raw));
+  } catch {
+    return empty;
+  }
+}
+
+export const parseProgress = (raw: string): Progress => parse(scoresSchema, raw, {});
+export const parseDays = (raw: string): string[] => parse(daysSchema, raw, []);
+
+export function saveScore(slug: string, score: number): boolean {
+  const progress = parseProgress(read(SCORES));
+  return write(SCORES, { ...progress, [slug]: Math.max(score, progress[slug] ?? 0) });
+}
+
+/** The student's own calendar day, like 2026-03-09. */
+function dayKey(date: Date) {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+export function saveToday() {
+  const days = parseDays(read(DAYS));
+  const today = dayKey(new Date());
+  if (!days.includes(today)) write(DAYS, [...days, today]);
+}
+
+export function resetProgress() {
+  write(SCORES, {});
+  write(DAYS, []);
+}
+
+/** Days in a row, ending today or yesterday, so a streak isn't lost before the day is over. */
+export function streak(days: string[], now = new Date()): number {
+  const day = new Date(now);
+  if (!days.includes(dayKey(day))) day.setDate(day.getDate() - 1);
+  let count = 0;
+  while (days.includes(dayKey(day))) {
+    count++;
+    day.setDate(day.getDate() - 1);
+  }
+  return count;
 }
 
 function subscribe(notify: () => void) {
@@ -51,11 +91,22 @@ function subscribe(notify: () => void) {
   };
 }
 
-/** Null until the browser has loaded it, so pages don't flash someone else's starting point. */
+const useStored = (key: string) =>
+  useSyncExternalStore(
+    subscribe,
+    () => read(key),
+    () => null,
+  );
+
+/** Null until the browser has loaded it, so pages don't flash an empty start. */
 export function useProgress(): Progress | null {
-  const raw = useSyncExternalStore(subscribe, read, () => null);
+  const raw = useStored(SCORES);
   return useMemo(() => (raw === null ? null : parseProgress(raw)), [raw]);
 }
+
+export const useStreak = () => streak(parseDays(useStored(DAYS) ?? ""));
+
+export const stopsIn = (unit: PathUnit) => unit.sections.flatMap((section) => section.stops);
 
 /** The first unfinished stop on the whole path. */
 export const nextStop = (stops: Stop[], progress: Progress) => stops.find((stop) => !(stop.slug in progress));

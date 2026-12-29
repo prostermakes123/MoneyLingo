@@ -1,7 +1,7 @@
 import { Flag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { UnitIcon } from "@/components/unit-icon";
+import { Coin } from "@/components/coin";
 import { path, stops } from "@/content";
 
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function CurriculumPage() {
       {path.map((unit, i) => (
         <section key={unit.slug} id={unit.slug} aria-labelledby={`${unit.slug}-title`} className="mt-16">
           <div className="flex items-start gap-5">
-            <UnitIcon unit={unit} />
+            <Coin color={unit.color} icon={unit.icon} />
             <div>
               <h2 id={`${unit.slug}-title`} className="text-2xl sm:text-3xl">
                 Unit {i + 1}: {unit.title}

@@ -4,13 +4,18 @@ import { X } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AllocateActivity, ScenarioActivity, SortActivity } from "@/components/activity";
+import { Coin } from "@/components/coin";
 import { Penny } from "@/components/penny";
 import { ProgressBar } from "@/components/progress-bar";
 import { QuestionCard } from "@/components/question-card";
-import type { Stop } from "@/content";
+import { Stats } from "@/components/stats";
+import type { PathUnit, Stop } from "@/content";
 import type { LessonContent, Question } from "@/content/schema";
-import { nextStop, saveScore, stopState, useProgress } from "@/lib/progress";
-import { answer, PASS_PERCENT, percent, startQuiz } from "@/lib/quiz";
+import { nextStop, saveScore, saveToday, stopsIn, stopState, useProgress } from "@/lib/progress";
+import { answer, PASS_PERCENT, percent, type Quiz, startQuiz } from "@/lib/quiz";
+import { allDone, getBadges, stopXp } from "@/lib/rewards";
+
+type Badge = ReturnType<typeof getBadges>[number];
 
 /** Each step replaces the last, so keyboard and screen reader focus moves to the new heading. */
 function StepHeading({ focus = true, children }: { focus?: boolean; children: ReactNode }) {
@@ -28,22 +33,23 @@ function StepHeading({ focus = true, children }: { focus?: boolean; children: Re
 /** Lessons go learn, example, activity, quiz. Checkpoints have no `content` and are only the quiz. */
 export function LessonPlayer({
   stop,
-  stops,
+  path,
   content,
   questions,
 }: {
   stop: Stop;
-  stops: Stop[];
+  path: PathUnit[];
   content?: LessonContent;
   questions: Question[];
 }) {
   const progress = useProgress();
   const [step, setStep] = useState(0);
   const [quiz, setQuiz] = useState(() => startQuiz(questions));
-  const [saved, setSaved] = useState(true);
+  const [reward, setReward] = useState<{ saved: boolean; xp: number; mastered: boolean; badges: Badge[] } | null>(null);
 
   if (!progress) return <p className="wrap min-h-dvh py-20 text-center text-muted">Loading…</p>;
 
+  const stops = path.flatMap(stopsIn);
   const next = nextStop(stops, progress);
 
   if (stopState(stop, stops, progress) === "locked") {
@@ -62,6 +68,22 @@ export function LessonPlayer({
   const finished = quiz.queue.length === 0;
   const passed = !!content || percent(quiz) >= PASS_PERCENT;
   const advance = () => setStep(step + 1);
+
+  const finish = (result: Quiz) => {
+    saveToday(); // A failed checkpoint is still a day of learning.
+    const score = percent(result);
+    if (!content && score < PASS_PERCENT) return;
+    const before = progress[stop.slug];
+    const after = { ...progress, [stop.slug]: Math.max(score, before ?? 0) };
+    const unit = path.find((u) => stopsIn(u).some((s) => s.slug === stop.slug));
+    const isNew = (needs: Stop[]) => !allDone(needs, progress) && allDone(needs, after);
+    setReward({
+      saved: saveScore(stop.slug, score),
+      xp: stopXp(stop, after[stop.slug]) - (before === undefined ? 0 : stopXp(stop, before)),
+      mastered: !!unit && isNew(stopsIn(unit)),
+      badges: getBadges(path).filter((badge) => isNew(badge.needs)),
+    });
+  };
 
   const restart = () => {
     setStep(0);
@@ -148,9 +170,7 @@ export function LessonPlayer({
               onContinue={(correct) => {
                 const result = answer(quiz, correct, !!content);
                 setQuiz(result);
-                if (result.queue.length === 0 && (content || percent(result) >= PASS_PERCENT)) {
-                  setSaved(saveScore(stop.slug, percent(result)));
-                }
+                if (result.queue.length === 0) finish(result);
               }}
             />
           </div>
@@ -161,7 +181,13 @@ export function LessonPlayer({
             <Penny mood={passed ? "happy" : "thinking"} className="size-32" />
             <div className="mt-5">
               <StepHeading>
-                {content ? "Lesson complete" : passed ? "Checkpoint passed" : "Not there yet"}
+                {reward?.mastered
+                  ? "Unit mastered"
+                  : content
+                    ? "Lesson complete"
+                    : passed
+                      ? "Checkpoint passed"
+                      : "Not there yet"}
               </StepHeading>
             </div>
             <p className="mt-3 text-lg">
@@ -173,7 +199,24 @@ export function LessonPlayer({
                 replay a lesson first.
               </p>
             )}
-            {!saved && (
+            {reward && (
+              <div className="feedback mt-6 flex flex-col items-center gap-5">
+                {reward.xp > 0 && (
+                  <p className="text-2xl font-extrabold text-green-ink">
+                    +{reward.xp} XP
+                    {percent(quiz) === 100 && <span className="block text-base font-semibold">Perfect first try</span>}
+                  </p>
+                )}
+                {reward.badges.map((badge) => (
+                  <p key={badge.name} className="flex items-center gap-4 text-left text-lg font-bold text-navy">
+                    <Coin color={badge.color} icon={badge.icon} />
+                    New badge: {badge.name}
+                  </p>
+                ))}
+                <Stats stops={stops} progress={progress} />
+              </div>
+            )}
+            {reward?.saved === false && (
               <p role="alert" className="mt-4 rounded-xl bg-coral-wash p-4 font-medium text-coral-ink">
                 Your browser isn&apos;t letting us save progress, so it will be lost when you close or reload this page.
                 Private browsing can cause this.

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
-import { stopContent, stops } from "@/content";
+import { path, stopContent, stops } from "@/content";
 
 // Lessons that aren't written yet have no page.
 export const dynamicParams = false;
@@ -18,5 +18,5 @@ export default async function LessonPage({ params }: PageProps<"/learn/lesson/[s
   const stop = stops.find((s) => s.slug === slug);
   const found = stopContent(slug);
   if (!stop || !found) notFound();
-  return <LessonPlayer key={slug} stop={stop} stops={stops} {...found} />;
+  return <LessonPlayer key={slug} stop={stop} path={path} {...found} />;
 }

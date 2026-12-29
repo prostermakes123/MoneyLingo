@@ -1,9 +1,9 @@
 import Link from "next/link";
+import { Coin } from "@/components/coin";
 import { Penny } from "@/components/penny";
 import { SectionPath } from "@/components/section-path";
 import { TownScene } from "@/components/town-scene";
 import { TryQuestions } from "@/components/try-questions";
-import { UnitIcon } from "@/components/unit-icon";
 import { brand } from "@/config/brand";
 import { path } from "@/content";
 
@@ -54,7 +54,7 @@ export default function HomePage() {
                     href={`/curriculum#${unit.slug}`}
                     className="-mx-3 flex items-center gap-5 rounded-2xl p-3 hover:bg-ground"
                   >
-                    <UnitIcon unit={unit} />
+                    <Coin color={unit.color} icon={unit.icon} />
                     <span>
                       <span className="block text-lg font-bold text-navy">{unit.title}</span>
                       <span className="block text-sm text-muted">{unit.summary}</span>

@@ -22,7 +22,7 @@ export default function AboutPage() {
           <h2 className="text-2xl">Your privacy</h2>
           <ul className="mt-4 list-disc space-y-2 pl-6">
             <li>There are no accounts, so we don&apos;t ask for your name, email or school.</li>
-            <li>Your progress is saved only in the browser you&apos;re using. Clearing its site data erases it.</li>
+            <li>Your scores and the days you learned are saved only in the browser you&apos;re using. Clearing its site data erases them.</li>
             <li>We&apos;ll never ask for a bank login, card number or Social Security number.</li>
             <li>There are no ads and no behavior tracking.</li>
             <li>There are no public student profiles.</li>

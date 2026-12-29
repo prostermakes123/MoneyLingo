@@ -9,6 +9,8 @@ import { brand } from "@/config/brand";
 
 const links = [
   { href: "/learn", label: "Learn" },
+  { href: "/achievements", label: "Achievements" },
+  { href: "/profile", label: "Profile" },
   { href: "/curriculum", label: "Curriculum" },
   { href: "/educators", label: "Educators" },
   { href: "/about", label: "About" },
@@ -31,7 +33,7 @@ export function SiteHeader() {
         </Link>
         <button
           type="button"
-          className="grid size-11 cursor-pointer place-items-center rounded-xl text-navy sm:hidden"
+          className="grid size-11 cursor-pointer place-items-center rounded-xl text-navy lg:hidden"
           aria-expanded={open}
           aria-controls="site-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -42,7 +44,7 @@ export function SiteHeader() {
         <nav
           id="site-nav"
           aria-label="Main"
-          className={`${open ? "flex" : "hidden"} w-full flex-col pb-3 sm:flex sm:w-auto sm:flex-row sm:gap-2 sm:pb-0`}
+          className={`${open ? "flex" : "hidden"} w-full flex-col pb-3 lg:flex lg:w-auto lg:flex-row lg:gap-1 lg:pb-0`}
         >
           {links.map(({ href, label }) => (
             <Link
@@ -50,7 +52,7 @@ export function SiteHeader() {
               href={href}
               onClick={close}
               aria-current={pathname.startsWith(href) ? "page" : undefined}
-              className="rounded-xl px-4 py-3 font-semibold text-muted hover:bg-ground hover:text-navy aria-[current=page]:bg-green-wash aria-[current=page]:text-green-ink sm:py-2"
+              className="rounded-xl px-4 py-3 font-semibold text-muted hover:bg-ground hover:text-navy aria-[current=page]:bg-green-wash aria-[current=page]:text-green-ink lg:py-2"
             >
               {label}
             </Link>

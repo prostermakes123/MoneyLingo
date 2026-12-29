@@ -2,13 +2,12 @@
 
 import { Trophy } from "lucide-react";
 import Link from "next/link";
+import { Coin } from "@/components/coin";
 import { ProgressBar } from "@/components/progress-bar";
 import { SectionPath } from "@/components/section-path";
-import { UnitIcon } from "@/components/unit-icon";
+import { Stats } from "@/components/stats";
 import type { PathUnit } from "@/content";
-import { nextStop, stopState, useProgress } from "@/lib/progress";
-
-const stopsIn = (unit: PathUnit) => unit.sections.flatMap((section) => section.stops);
+import { nextStop, stopsIn, stopState, useProgress } from "@/lib/progress";
 
 /** A unit's path. With no `slug`, it shows the unit with the next lesson, or the last one finished if that isn't ready. */
 export function UnitPath({ path, slug }: { path: PathUnit[]; slug?: string }) {
@@ -27,13 +26,16 @@ export function UnitPath({ path, slug }: { path: PathUnit[]; slug?: string }) {
     <div className="wrap max-w-2xl py-8 sm:py-12">
       <div className="card p-5 sm:p-7">
         <div className="flex items-center gap-5">
-          <UnitIcon unit={unit} />
+          <Coin color={unit.color} icon={unit.icon} />
           <div>
             <p className="text-sm font-semibold text-muted">Unit {index + 1} of {path.length}</p>
             <h1 className="text-2xl sm:text-3xl">{unit.title}</h1>
           </div>
         </div>
         <div className="mt-6">
+          <Stats stops={all} progress={progress} />
+        </div>
+        <div className="mt-5">
           <ProgressBar label="Unit progress" value={done} max={stops.length} />
         </div>
         <p className="mt-2 flex items-center gap-2 text-sm font-medium">
