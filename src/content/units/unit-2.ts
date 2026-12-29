@@ -1,4 +1,5 @@
 import type { Unit } from "../schema";
+import { section1 } from "./unit-2-section-1";
 
 export const unit2: Unit = {
   slug: "saving-banking",
@@ -7,16 +8,7 @@ export const unit2: Unit = {
   color: "#2CC9B6",
   icon: "landmark",
   sections: [
-    {
-      title: "Accounts and banks",
-      lessons: [
-        { slug: "why-should-you-save-money", title: "Why Should You Save Money?" },
-        { slug: "what-is-a-savings-account", title: "What Is a Savings Account?" },
-        { slug: "what-is-a-checking-account", title: "What Is a Checking Account?" },
-        { slug: "checking-vs-savings-accounts", title: "Checking vs. Savings Accounts" },
-        { slug: "how-banks-make-money", title: "How Banks Make Money" },
-      ],
-    },
+    section1,
     {
       title: "Cards, ATMs and statements",
       lessons: [
