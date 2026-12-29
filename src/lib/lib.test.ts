@@ -5,7 +5,10 @@ import { nextStop, parseDays, parseProgress, saveScore, stopState, streak } from
 import { answer, percent, startQuiz } from "./quiz";
 import { allDone, getBadges, totalXp } from "./rewards";
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
 
 test("lessons repeat missed questions but only score the first try", () => {
   let quiz = startQuiz(sampleQuestions);
@@ -30,6 +33,14 @@ test("only the next stop unlocks, and unwritten ones say so", () => {
   expect(stopState(stops[0], stops, five)).toBe("done");
   expect(stopState({ ...stops[5], ready: false }, stops, five)).toBe("soon");
   expect(nextStop(stops, Object.fromEntries(stops.map((s) => [s.slug, 0])))).toBeUndefined();
+});
+
+test("written stops are open in development but locked in production", () => {
+  vi.stubEnv("NODE_ENV", "development");
+  expect(stopState(stops[1], stops, {})).toBe("open");
+  expect(stopState({ ...stops[1], ready: false }, stops, {})).toBe("locked");
+  vi.stubEnv("NODE_ENV", "production");
+  expect(stopState(stops[1], stops, {})).toBe("locked");
 });
 
 test("bad saved data is ignored", () => {

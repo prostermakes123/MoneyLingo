@@ -111,10 +111,13 @@ export const stopsIn = (unit: PathUnit) => unit.sections.flatMap((section) => se
 /** The first unfinished stop on the whole path. */
 export const nextStop = (stops: Stop[], progress: Progress) => stops.find((stop) => !(stop.slug in progress));
 
-export type StopState = "done" | "current" | "soon" | "locked";
+export type StopState = "done" | "current" | "open" | "soon" | "locked";
 
 export function stopState(stop: Stop, stops: Stop[], progress: Progress): StopState {
   if (stop.slug in progress) return "done";
-  if (nextStop(stops, progress)?.slug !== stop.slug) return "locked";
+  if (nextStop(stops, progress)?.slug !== stop.slug) {
+    // `npm run dev` opens every written stop for testing. Production builds always lock.
+    return process.env.NODE_ENV === "development" && stop.ready ? "open" : "locked";
+  }
   return stop.ready ? "current" : "soon";
 }

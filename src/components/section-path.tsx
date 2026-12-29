@@ -48,7 +48,7 @@ export function SectionPath({
         {stops.map((stop, i) => {
           const state = stateOf?.(stop);
           const closed = state === "locked" || state === "soon";
-          const open = state === "done" || state === "current";
+          const open = !!state && !closed;
           const challenge = section === 3 && i === stops.length - 1;
           const special = stop.number === null || challenge;
           const fill = closed ? "#dfe7e1" : special ? "#ffc233" : unit.color;
