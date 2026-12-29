@@ -1,5 +1,6 @@
 import type { Unit } from "../schema";
 import { section1 } from "./unit-2-section-1";
+import { section2 } from "./unit-2-section-2";
 
 export const unit2: Unit = {
   slug: "saving-banking",
@@ -9,16 +10,7 @@ export const unit2: Unit = {
   icon: "landmark",
   sections: [
     section1,
-    {
-      title: "Cards, ATMs and statements",
-      lessons: [
-        { slug: "what-is-a-debit-card", title: "What Is a Debit Card?" },
-        { slug: "how-debit-card-transactions-work", title: "How Debit Card Transactions Work" },
-        { slug: "understanding-bank-statements", title: "Understanding Bank Statements" },
-        { slug: "what-is-an-atm", title: "What Is an ATM?" },
-        { slug: "what-is-a-bank-routing-number", title: "What Is a Bank Routing Number?" },
-      ],
-    },
+    section2,
     {
       title: "How savings grow",
       lessons: [
