@@ -5,7 +5,7 @@ Free, bite-sized financial literacy lessons for high school students. Next.js, T
 ```
 npm install
 npm run dev     # http://localhost:3000
-npm test        # curriculum checks
+npm test        # curriculum, progress and simulator checks
 npm run lint
 npm run build
 ```
@@ -14,6 +14,8 @@ No environment variables are needed.
 
 - `src/config/brand.ts`: name, tagline and description
 - `src/content/units/`: one file per unit. Array order is lesson order.
+- `src/content/simulators.ts`: simulator titles and assumptions. The maths is in `src/lib/finance.ts`.
+  The college loan rate changes every July, so update it there and in `src/components/simulators/college.tsx`.
 - `src/content/schema.ts`: the shape every lesson and question must have
 
 Progress lives in the browser's local storage (`src/lib/progress.ts`), keyed by lesson slug, so don't change a slug after release.

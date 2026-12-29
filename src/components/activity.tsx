@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Slider } from "@/components/slider";
 import type { Activity } from "@/content/schema";
+import { dollars } from "@/lib/finance";
 
 type Props<Kind extends Activity["kind"]> = {
   activity: Extract<Activity, { kind: Kind }>;
@@ -111,8 +113,6 @@ export function ScenarioActivity({ activity, onContinue }: Props<"scenario">) {
   );
 }
 
-const dollars = (amount: number) => `$${amount.toLocaleString("en-US")}`;
-
 export function AllocateActivity({ activity, onContinue }: Props<"allocate">) {
   const { income, categories } = activity;
   const [amounts, setAmounts] = useState(() => categories.map(() => 0));
@@ -131,33 +131,19 @@ export function AllocateActivity({ activity, onContinue }: Props<"allocate">) {
     >
       <div className="grid gap-5 p-5 sm:p-8">
         {categories.map((category, i) => (
-          <div key={category.name}>
-            <label htmlFor={`amount-${i}`} className="flex justify-between gap-4 font-semibold">
-              {category.name}
-              <span className="tabular-nums">{dollars(amounts[i])}</span>
-            </label>
-            <p
-              id={`hint-${i}`}
-              className={`text-sm ${checked && short.includes(category) ? "font-semibold text-coral-ink" : "text-muted"}`}
-            >
-              {category.why}
-            </p>
-            <input
-              id={`amount-${i}`}
-              type="range"
-              min={0}
-              max={income}
-              step={10}
-              value={amounts[i]}
-              aria-valuetext={dollars(amounts[i])}
-              aria-describedby={`hint-${i}`}
-              className="mt-1 h-8 w-full cursor-pointer accent-green-deep"
-              onChange={(e) => {
-                setAmounts(amounts.with(i, Number(e.target.value)));
-                setChecked(false);
-              }}
-            />
-          </div>
+          <Slider
+            key={category.name}
+            label={category.name}
+            hint={category.why}
+            warn={checked && short.includes(category)}
+            value={amounts[i]}
+            max={income}
+            step={10}
+            onChange={(value) => {
+              setAmounts(amounts.with(i, value));
+              setChecked(false);
+            }}
+          />
         ))}
       </div>
       <div className="sticky bottom-0 rounded-b-[1.35rem] border-t-2 border-line bg-white p-5 sm:px-8">
