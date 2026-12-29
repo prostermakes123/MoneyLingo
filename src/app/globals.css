@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-lexend), system-ui, sans-serif;
+
+  --color-navy: #142a43;
+  --color-navy-soft: #203b56;
+  --color-green: #43c900;
+  --color-green-deep: #2f8f00;
+  --color-green-ink: #1f6b00;
+  --color-green-wash: #e6f9db;
+  --color-teal: #14b8a6;
+  --color-coral-deep: #c2410c;
+  --color-coral-ink: #9a3412;
+  --color-coral-wash: #ffede4;
+  --color-ground: #f5f8f5;
+  --color-ink: #183047;
+  --color-muted: #4b6075;
+  --color-line: #d5dfd8;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-navy);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p {
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* The pressable look: a solid lower edge that flattens when pushed. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+      transform 80ms ease-out,
+      box-shadow 80ms ease-out;
+  }
+  .btn-primary {
+    background: var(--color-green);
+    color: var(--color-navy);
+    box-shadow: 0 4px 0 var(--color-green-deep);
+  }
+  .btn-quiet {
+    background: #fff;
+    color: var(--color-navy);
+    border: 2px solid var(--color-line);
+    box-shadow: 0 4px 0 var(--color-line);
+  }
+  .btn-retry {
+    background: #ff8f6b;
+    color: var(--color-navy);
+    box-shadow: 0 4px 0 var(--color-coral-deep);
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 transparent;
+  }
+  .btn:disabled {
+    background: #dfe7e1;
+    color: var(--color-muted);
+    box-shadow: 0 4px 0 #c9d4cc;
+    cursor: not-allowed;
+  }
+
+  .link {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--color-green);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  /* Answer tiles wrap a native radio, so arrow keys work for free. */
+  .choice {
+    display: flex;
+    align-items: center;
+    min-height: 3.75rem;
+    padding: 0.75rem 1.125rem;
+    border: 2px solid var(--color-line);
+    border-bottom-width: 5px;
+    border-radius: 1rem;
+    background: #fff;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .choice:hover {
+    background: var(--color-ground);
+  }
+  .choice:has(:checked) {
+    border-color: var(--color-teal);
+    background: #e3f7f4;
+  }
+  .choice:has(:focus-visible) {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+  .choice:has(:disabled) {
+    cursor: default;
+  }
+  .choice[data-result="right"] {
+    border-color: var(--color-green-deep);
+    background: var(--color-green-wash);
+  }
+  .choice[data-result="wrong"] {
+    border-color: var(--color-coral-deep);
+    background: var(--color-coral-wash);
+  }
+
+  .feedback {
+    animation: rise 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
