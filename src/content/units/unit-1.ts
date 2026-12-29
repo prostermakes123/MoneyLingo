@@ -1,5 +1,6 @@
 import type { Unit } from "../schema";
 import { section1 } from "./unit-1-section-1";
+import { section2 } from "./unit-1-section-2";
 
 export const unit1: Unit = {
   slug: "money-basics",
@@ -9,16 +10,7 @@ export const unit1: Unit = {
   icon: "wallet",
   sections: [
     section1,
-    {
-      title: "Income meets budget",
-      lessons: [
-        { slug: "understanding-income", title: "Understanding Income" },
-        { slug: "different-ways-people-earn-money", title: "Different Ways People Earn Money" },
-        { slug: "gross-income-vs-net-income", title: "Gross Income vs. Net Income" },
-        { slug: "what-is-a-budget", title: "What Is a Budget?" },
-        { slug: "the-50-30-20-budgeting-framework", title: "The 50/30/20 Budgeting Framework" },
-      ],
-    },
+    section2,
     {
       title: "Spending on purpose",
       lessons: [
