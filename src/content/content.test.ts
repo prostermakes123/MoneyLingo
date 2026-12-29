@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { stopContent, stops, units } from ".";
 import { sampleQuestions } from "./samples";
 import { questionSchema, unitSchema } from "./schema";
+import { simulators } from "./simulators";
 
 const lessons = stops.filter((stop) => stop.number !== null);
 
@@ -27,6 +28,8 @@ test("every ready stop has content, and question ids are unique", () => {
   const ids = stops.flatMap((stop) => {
     const found = stopContent(stop.slug);
     expect(!!found, stop.slug).toBe(stop.ready);
+    const link = found?.content?.simulator;
+    if (link) expect(simulators.map((s) => s.slug)).toContain(link);
     return found?.questions.map((q) => q.id) ?? [];
   });
   expect(new Set(ids).size).toBe(ids.length);

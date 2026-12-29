@@ -50,6 +50,8 @@ export const lessonContentSchema = z.object({
   vocabulary: z.array(z.object({ term: text, meaning: text })).min(1),
   example: z.object({ title: text, body: text }),
   activity: activitySchema,
+  // Slug of a simulator to offer when the lesson is finished.
+  simulator: slug.optional(),
   questions: z.array(questionSchema).min(3),
 });
 

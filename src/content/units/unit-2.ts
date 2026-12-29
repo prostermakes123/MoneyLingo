@@ -1,6 +1,7 @@
 import type { Unit } from "../schema";
 import { section1 } from "./unit-2-section-1";
 import { section2 } from "./unit-2-section-2";
+import { section3 } from "./unit-2-section-3";
 
 export const unit2: Unit = {
   slug: "saving-banking",
@@ -11,16 +12,7 @@ export const unit2: Unit = {
   sections: [
     section1,
     section2,
-    {
-      title: "How savings grow",
-      lessons: [
-        { slug: "what-is-interest", title: "What Is Interest?" },
-        { slug: "simple-interest-explained", title: "Simple Interest Explained" },
-        { slug: "compound-interest-explained", title: "Compound Interest Explained" },
-        { slug: "how-time-affects-your-savings", title: "How Time Affects Your Savings" },
-        { slug: "understanding-apy", title: "Understanding APY" },
-      ],
-    },
+    section3,
     {
       title: "Your savings plan",
       lessons: [

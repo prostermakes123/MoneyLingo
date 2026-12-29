@@ -228,6 +228,9 @@ export function LessonPlayer({
                   {next?.ready && (
                     <Link href={`/learn/lesson/${next.slug}`} className="btn btn-primary">Next: {next.title}</Link>
                   )}
+                  {content?.simulator && (
+                    <Link href={`/simulations/${content.simulator}`} className="btn btn-quiet">Try it in the simulator</Link>
+                  )}
                   <Link href="/learn" className={`btn ${next?.ready ? "btn-quiet" : "btn-primary"}`}>Back to your path</Link>
                 </>
               ) : (
