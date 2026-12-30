@@ -16,6 +16,10 @@ No environment variables are needed.
 - `src/content/units/`: one file per unit. Array order is lesson order.
 - `src/content/simulators.ts`: simulator titles and assumptions. The maths is in `src/lib/finance.ts`.
   The college loan rate changes every July, so update it there and in `src/components/simulators/college.tsx`.
+- Facts that change every year, and where they are:
+  - Tax amounts (standard deduction, brackets, Social Security limit): `unit-5-section-1.ts` and `unit-5-section-2.ts`
+  - Pell Grant maximum: `unit-6-section-1.ts`
+  - Federal student loan rules: `unit-3-section-4.ts`
 - `src/content/schema.ts`: the shape every lesson and question must have
 
 Progress lives in the browser's local storage (`src/lib/progress.ts`), keyed by lesson slug, so don't change a slug after release.

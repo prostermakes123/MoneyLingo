@@ -2,22 +2,20 @@ import { Flag } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Coin } from "@/components/coin";
-import { path, stops } from "@/content";
+import { path } from "@/content";
 
 export const metadata: Metadata = {
   title: "Curriculum",
   description: "All six units and 120 lessons, from what money is to a plan for life after high school.",
 };
 
-const ready = stops.filter((stop) => stop.ready && stop.number).length;
-
 export default function CurriculumPage() {
   return (
     <div className="wrap py-14 sm:py-20">
       <h1 className="text-4xl sm:text-5xl">Six units, 120 lessons</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
-        Each lesson is planned to take 3 to 5 minutes: a short idea, a real-life example, something to try and a quick
-        quiz. {ready} of 120 lessons are ready so far, starting with Unit 1.
+        Each lesson takes 3 to 5 minutes: a short idea, a real-life example, something to try and a quick
+        quiz.
       </p>
 
       <nav aria-label="Units" className="mt-8 flex flex-wrap gap-3">

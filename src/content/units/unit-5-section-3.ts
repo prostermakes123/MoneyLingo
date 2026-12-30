@@ -39,8 +39,8 @@ export const section3: Section = {
             id: "filing-1",
             prompt: "What does a tax return do?",
             choices: [
-              { text: "It sends back things you bought", why: "That's a store return." },
-              { text: "It compares the tax you owe with what you've paid", why: "Then you get a refund, a bill or zero." },
+              { text: "It sends back things you bought that year", why: "That's a store return." },
+              { text: "It compares tax owed with tax paid", why: "Then you get a refund, a bill or zero." },
               { text: "It asks for a raise", why: "That's between you and your boss." },
             ],
             answer: 1,
@@ -69,9 +69,9 @@ export const section3: Section = {
             id: "filing-4",
             prompt: "Someone offers to do your taxes, wants cash and promises a huge refund before seeing your W-2. What's wrong?",
             choices: [
-              { text: "Nothing, because experts can tell by looking", why: "Nobody can know before seeing your numbers." },
+              { text: "Nothing, because experts can tell just by looking", why: "Nobody can know before seeing your numbers." },
               { text: "They should accept cards", why: "That's not the main problem." },
-              { text: "Honest preparers don't promise before seeing your forms", why: "You're responsible for what's on your return, even if someone else fills it out." },
+              { text: "They can't know before seeing your forms", why: "You're responsible for what's on your return, even if someone else fills it out." },
             ],
             answer: 2,
           },
@@ -143,8 +143,8 @@ export const section3: Section = {
             id: "deductions-4",
             prompt: "When does it make sense to itemize?",
             choices: [
-              { text: "When you have a lot of receipts", why: "What counts is the total, not the number." },
-              { text: "When your list adds up to more than the standard amount", why: "Then you're taxed on less income." },
+              { text: "When you have a large number of receipts", why: "What counts is the total, not the number." },
+              { text: "When your list tops the standard amount", why: "Then you're taxed on less income." },
               { text: "When you want your refund faster", why: "It doesn't speed anything up." },
             ],
             answer: 1,
@@ -210,7 +210,7 @@ export const section3: Section = {
             choices: [
               { text: "You get $300 back", why: "Only a refundable credit does that." },
               { text: "You still owe $200", why: "The credit covers it." },
-              { text: "Your tax is zero, and the other $300 is lost", why: "A nonrefundable credit stops at zero." },
+              { text: "Your tax drops to zero", why: "A nonrefundable credit stops at zero." },
             ],
             answer: 2,
           },
@@ -265,7 +265,7 @@ export const section3: Section = {
             prompt: "Why can an insurance company pay out more to one person than that person paid in?",
             choices: [
               { text: "It prints its own money", why: "Only the government makes money." },
-              { text: "Many people pay in, and only some have losses", why: "Risk is spread over the whole group." },
+              { text: "Many pay in, and few have losses", why: "Risk is spread over the whole group." },
               { text: "It takes the money from the government", why: "Premiums are what pay the claims." },
             ],
             answer: 1,
@@ -340,8 +340,8 @@ export const section3: Section = {
             prompt: "Which risk most needs insurance?",
             choices: [
               { text: "Losing a $15 umbrella", why: "You could easily buy another." },
-              { text: "Causing a crash that badly hurts someone", why: "The cost could be far more than you'd ever saved." },
-              { text: "Running out of printer paper", why: "That's an ordinary cost." },
+              { text: "Badly hurting someone in a crash", why: "The cost could be far more than you'd ever saved." },
+              { text: "Running out of printer paper on a deadline", why: "That's an ordinary cost." },
             ],
             answer: 1,
           },
