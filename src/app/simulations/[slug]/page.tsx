@@ -4,10 +4,12 @@ import { notFound } from "next/navigation";
 import { BudgetSimulator } from "@/components/simulators/budget";
 import { CollegeSimulator } from "@/components/simulators/college";
 import { CompoundSimulator } from "@/components/simulators/compound";
+import { MonthGame } from "@/components/simulators/month";
 import { PortfolioSimulator } from "@/components/simulators/portfolio";
 import { simulators } from "@/content/simulators";
 
 const views = {
+  "survive-the-month": MonthGame,
   budget: BudgetSimulator,
   "compound-interest": CompoundSimulator,
   portfolio: PortfolioSimulator,
@@ -36,7 +38,7 @@ export default async function SimulatorPage({ params }: Props) {
 
   return (
     <div className="wrap py-10 sm:py-14">
-      <Link href="/simulations" className="link">All simulators</Link>
+      <Link href="/simulations" className="link">All games and simulators</Link>
       <h1 className="mt-5 text-4xl sm:text-5xl">{simulator.title}</h1>
       <p className="mt-4 text-lg">{simulator.intro}</p>
       <View />

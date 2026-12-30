@@ -1,5 +1,17 @@
 export const simulators = [
   {
+    slug: "survive-the-month",
+    title: "Survive the Month",
+    intro: "A quick game: one paycheck, real-life surprises, and 30 days to get through.",
+    color: "#FFC233",
+    icon: "star",
+    assumptions: [
+      "Every price here is made up. Rent alone costs far more in many places.",
+      "If checking runs out, the game uses savings and then a credit card. In real life a bill could bounce, with a fee.",
+      "Ignored problems always get worse here. In real life you might get lucky, but it's a risky plan.",
+    ],
+  },
+  {
     slug: "budget",
     title: "Budget simulator",
     intro: "Split a month's pay and see what your choices lead to.",

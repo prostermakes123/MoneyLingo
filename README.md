@@ -20,6 +20,7 @@ No environment variables are needed.
   - Tax amounts (standard deduction, brackets, Social Security limit): `unit-5-section-1.ts` and `unit-5-section-2.ts`
   - Pell Grant maximum: `unit-6-section-1.ts`
   - Federal student loan rules: `unit-3-section-4.ts`
+- `src/content/month-events.ts`: the surprises in the Survive the Month game. Its rules are in `src/lib/month.ts`.
 - `src/content/schema.ts`: the shape every lesson and question must have
 
 Progress lives in the browser's local storage (`src/lib/progress.ts`), keyed by lesson slug, so don't change a slug after release.

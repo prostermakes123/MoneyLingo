@@ -9,7 +9,7 @@ import { brand } from "@/config/brand";
 
 const links = [
   { href: "/learn", label: "Learn" },
-  { href: "/simulations", label: "Simulators" },
+  { href: "/simulations", label: "Play" },
   { href: "/achievements", label: "Achievements" },
   { href: "/profile", label: "Profile" },
   { href: "/curriculum", label: "Curriculum" },

@@ -14,7 +14,7 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-1 font-medium">
           <Link className="py-1.5 hover:underline" href="/learn">Learn</Link>
-          <Link className="py-1.5 hover:underline" href="/simulations">Simulators</Link>
+          <Link className="py-1.5 hover:underline" href="/simulations">Games and simulators</Link>
           <Link className="py-1.5 hover:underline" href="/curriculum">Curriculum</Link>
           <Link className="py-1.5 hover:underline" href="/educators">Educators</Link>
           <Link className="py-1.5 hover:underline" href="/about">About</Link>
