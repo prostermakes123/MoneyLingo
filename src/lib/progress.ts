@@ -127,8 +127,9 @@ export type StopState = "done" | "current" | "open" | "soon" | "locked";
 export function stopState(stop: Stop, stops: Stop[], progress: Progress): StopState {
   if (stop.slug in progress) return "done";
   if (nextStop(stops, progress)?.slug !== stop.slug) {
-    // `npm run dev` opens every written stop for testing. Production builds always lock.
-    return process.env.NODE_ENV === "development" && stop.ready ? "open" : "locked";
+    // Opens every written stop for testing: always in `npm run dev`, and in builds made with the switch on.
+    const unlocked = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_UNLOCK_ALL === "1";
+    return unlocked && stop.ready ? "open" : "locked";
   }
   return stop.ready ? "current" : "soon";
 }

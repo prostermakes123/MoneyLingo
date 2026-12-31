@@ -35,12 +35,14 @@ test("only the next stop unlocks, and unwritten ones say so", () => {
   expect(nextStop(stops, Object.fromEntries(stops.map((s) => [s.slug, 0])))).toBeUndefined();
 });
 
-test("written stops are open in development but locked in production", () => {
+test("written stops are open in development, and locked in production unless the switch is on", () => {
   vi.stubEnv("NODE_ENV", "development");
   expect(stopState(stops[1], stops, {})).toBe("open");
   expect(stopState({ ...stops[1], ready: false }, stops, {})).toBe("locked");
   vi.stubEnv("NODE_ENV", "production");
   expect(stopState(stops[1], stops, {})).toBe("locked");
+  vi.stubEnv("NEXT_PUBLIC_UNLOCK_ALL", "1");
+  expect(stopState(stops[1], stops, {})).toBe("open");
 });
 
 test("bad saved data is ignored", () => {

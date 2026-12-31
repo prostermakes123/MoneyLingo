@@ -10,7 +10,7 @@ npm run lint
 npm run build
 ```
 
-No environment variables are needed.
+No environment variables are needed. To open every lesson on a test site, set `NEXT_PUBLIC_UNLOCK_ALL` to `1` and deploy again. Remove it before launch.
 
 - `src/config/brand.ts`: name, tagline and description
 - `src/content/units/`: one file per unit. Array order is lesson order.
