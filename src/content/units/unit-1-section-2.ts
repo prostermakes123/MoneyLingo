@@ -24,13 +24,41 @@ export const section2: Section = {
           body: "Tariq mows lawns. He made $420 in June, $510 in July and $180 in September. If he signs up for $300 of monthly bills because of July, September leaves him $120 short. Planning around $180 keeps him safe, and the busier months give him extra to save.",
         },
         activity: {
-          kind: "scenario",
-          prompt: "You wait tables and usually take home about $400 a month. This month you made $650. What do you do with the extra $250?",
-          choices: [
-            { text: "Save it for a slower month", outcome: "Two months later you make only $300. The savings cover the gap, and nothing gets paid late." },
-            { text: "Sign up for a $100 monthly membership", outcome: "It fits this month. When you're back to $400, the $100 still comes out every month, and money feels tight." },
-            { text: "Save $200 and spend $50 on something fun", outcome: "You enjoy some of it now and still have $200 ready for a slow month. No new monthly bill, either." },
+          kind: "months",
+          prompt: "Three months of tips",
+          bills: 300,
+          months: [
+            {
+              name: "June",
+              text: "You wait tables, and it's the busiest month of the year. Your phone and car insurance cost $300 every month. What about the rest?",
+              income: 650,
+              choices: [
+                { text: "Keep the rest for a slower month", outcome: "No new bills and nothing spent. A good month can help pay for a bad one." },
+                { text: "Spend $250 on a weekend trip", now: -250, outcome: "It's a great weekend, and you only pay for it once." },
+                { text: "Join a $120-a-month climbing gym for three months", monthly: 120, outcome: "It's easy to afford in June. You'll pay the same $120 in July and August, whatever you make." },
+              ],
+            },
+            {
+              name: "July",
+              text: "The restaurant is quieter. A pair of headphones you like is on sale for $80.",
+              income: 380,
+              choices: [
+                { text: "Skip the headphones", outcome: "The sale ends, and your money is still there." },
+                { text: "Buy the headphones for $80", now: -80, outcome: "They sound great. That's $80 less for next month." },
+              ],
+            },
+            {
+              name: "August",
+              text: "Half the town is away, and tips are the lowest all summer. A friend offers to lend you $100.",
+              income: 150,
+              choices: [
+                { text: "Pay the bills with what you have", outcome: "This is the month your earlier choices were for." },
+                { text: "Borrow $100 from your friend", now: 100, owe: 100, outcome: "You have $100 more today, but it isn't income. You have to pay it back." },
+              ],
+            },
           ],
+          stuck: "The bills stayed the same while your income dropped. A plan that only works in a busy month breaks in a slow one, and a new monthly bill makes the slow month harder.",
+          ending: "August didn't cover its own bills. Money from the busier months did. That's why it's safer to plan must-pay bills around a slow month.",
         },
         questions: [
           {
@@ -99,15 +127,23 @@ export const section2: Section = {
           body: "Bea works 10 hours at a bookstore for $20 an hour, which comes to $200. Leo gets $200 for delivering food, but he spends $35 on gas. Leo really made $165, and he needs to set some aside for taxes himself.",
         },
         activity: {
-          kind: "sort",
+          kind: "quick-call",
           prompt: "Where does the money come from?",
-          buckets: ["Employer", "Own work", "Investment"],
-          items: [
-            { text: "$16 an hour stocking shelves at a grocery store", bucket: 0, why: "The store hires you and pays an hourly wage." },
-            { text: "Designing logos for your own clients", bucket: 1, why: "You find the clients and set the price, so you're self-employed." },
-            { text: "Interest on a savings account", bucket: 2, why: "The bank pays you for keeping money there. Your money is doing the earning." },
-            { text: "A car dealership paying you 2% of each sale", bucket: 0, why: "It's a commission, and here it comes from an employer." },
+          jobs: [
+            { name: "Employer", icon: "employer", hint: "Did a company hire this person and put them on its payroll?" },
+            { name: "Own work", icon: "self", hint: "Is this person finding customers and covering their own costs?" },
+            { name: "Investment", icon: "invest", hint: "Is something they own bringing in the money, or is it their work?" },
           ],
+          moments: [
+            { text: "Dee gets $16 an hour for stocking shelves at a grocery store.", job: 0, why: "The store hired Dee and pays an hourly wage." },
+            { text: "Marco designs logos for clients he finds himself.", job: 1, why: "He finds the clients and sets the price, so he's self-employed." },
+            { text: "Ivy's savings account pays her $4 in interest.", job: 2, why: "The bank pays her for keeping money there. Her money is doing the earning." },
+            { text: "A car dealership pays Sam 2% of every sale he makes.", job: 0, why: "Commission is still pay from an employer. It just depends on how much he sells." },
+            { text: "Leo delivers food through an app and buys his own gas.", job: 1, why: "Most delivery apps treat drivers as self-employed. Leo covers his own costs and handles his own taxes." },
+            { text: "Ana owns shares in a company, and it sends her a $12 dividend.", job: 2, why: "A dividend is a share of a company's profit, paid to the people who own its stock." },
+            { text: "Kai teaches at a school for $46,000 a year.", job: 0, why: "That's a salary: a set amount for the year from an employer." },
+          ],
+          ending: "Dee and Leo both work for their money, but only Leo has to cover his own costs and set aside his own taxes. Investments can pay you without extra hours, but they usually take money to start, and some can lose value.",
         },
         questions: [
           {
@@ -157,7 +193,7 @@ export const section2: Section = {
       slug: "gross-income-vs-net-income",
       title: "Gross Income vs. Net Income",
       content: {
-        minutes: 4,
+        minutes: 5,
         objectives: ["Tell gross pay from net pay", "Work out take-home pay from a simple pay stub"],
         explanation: [
           "Gross income is everything you earn before anything is taken out. Net income is what's left after deductions. It's also called take-home pay, because it's the amount you can actually use.",
@@ -169,20 +205,82 @@ export const section2: Section = {
           { term: "Net income", meaning: "What you take home after deductions." },
           { term: "Deduction", meaning: "Money taken out of your pay, such as for taxes or insurance." },
         ],
+        warmUp: {
+          kind: "dial",
+          prompt: "Set Eli's hours and watch his paycheck",
+          sliders: [
+            { name: "Hours this week, at $16 an hour", unit: "hours", max: 30, step: 1, start: 0 },
+            { name: "Retirement savings", unit: "dollars", max: 60, step: 5, start: 0 },
+          ],
+          lines: [
+            { name: "Gross pay", unit: "cents", per: [16, 0] },
+            { name: "Social Security, 6.2%", unit: "cents", per: [-0.992, 0] },
+            { name: "Medicare, 1.45%", unit: "cents", per: [-0.232, 0] },
+            { name: "Federal income tax, 5% here", unit: "cents", per: [-0.8, 0] },
+            { name: "Retirement savings taken out", unit: "cents", per: [0, -1] },
+            { name: "Net pay", unit: "cents", per: [13.976, -1] },
+          ],
+          rounds: [
+            {
+              text: "Eli's job ad said “$240 a week.” Set his hours to match, with nothing for retirement yet.",
+              goals: [
+                {
+                  on: "Gross pay",
+                  min: { at: 240, no: "Job ads talk about gross pay, and his is still under $240." },
+                  max: { at: 240, no: "Job ads talk about gross pay, and his is over $240 now." },
+                },
+                { on: "Retirement savings", max: { at: 0, no: "Set retirement savings back to $0 for this one." } },
+              ],
+              why: "At 15 hours the ad is true, but only $209.64 reaches Eli. The rest goes to taxes.",
+            },
+            {
+              text: "Eli needs to take home at least $300. What's the fewest hours he can work?",
+              goals: [
+                { on: "Net pay", min: { at: 300, no: "Look at net pay, the last line. It's under $300." } },
+                { on: "Hours this week, at $16 an hour", max: { at: 22, no: "That's enough money, but he can get there in fewer hours." } },
+              ],
+              why: "He needs 22 hours. At 19 hours his gross pay is already $304, but he'd only take home $265.54.",
+            },
+            {
+              text: "Now Eli works 25 hours. Save as much as you can for retirement and still take home at least $320.",
+              goals: [
+                {
+                  on: "Hours this week, at $16 an hour",
+                  min: { at: 25, no: "Set his hours to 25 first." },
+                  max: { at: 25, no: "Set his hours to 25 first." },
+                },
+                { on: "Net pay", min: { at: 320, no: "His net pay fell below $320. Save a little less." } },
+                { on: "Retirement savings", min: { at: 25, no: "He's over $320, so there's room to save more." } },
+              ],
+              why: "He can save $25. Taxes are required, but this deduction is his choice, and he keeps that money for later.",
+            },
+          ],
+          ending: "Each hour adds $16 to Eli's gross pay but only about $14 to his net pay. The income tax here is made up to keep it simple. Real amounts depend on your pay and the forms you fill out.",
+        },
         example: {
           title: "Ava's first paycheck",
           body: "Ava works 20 hours at $15 an hour, so her gross pay is $300. Out come $18.60 for Social Security, $4.35 for Medicare and, in this example, $10.05 for federal income tax. That's $33 in deductions. Her net pay is $267.",
         },
         activity: {
-          kind: "sort",
-          prompt: "Is it part of gross pay, or taken out to get net pay?",
-          buckets: ["Part of gross", "Taken out"],
-          items: [
-            { text: "Pay for 25 hours of work", bucket: 0, why: "Your hourly pay is earned, so it counts toward gross." },
-            { text: "Social Security tax", bucket: 1, why: "It's taken from your pay before you get it." },
-            { text: "Extra pay for overtime hours", bucket: 0, why: "Overtime is money you earned, so it adds to gross pay." },
-            { text: "Your share of health insurance", bucket: 1, why: "If you sign up through work, your share usually comes out of your paycheck." },
+          kind: "spot",
+          prompt: "Read Nina's pay stub",
+          title: "Nina's pay stub, one week",
+          lines: [
+            { text: "Hours", value: "20 at $18", about: "This is how her pay was worked out: 20 hours at $18 each." },
+            { text: "Gross pay", value: "$360.00", about: "It's everything she earned this week, before anything came out." },
+            { text: "Social Security", value: "−$22.32", about: "This is a required tax: 6.2% of her gross pay." },
+            { text: "Medicare", value: "−$5.22", about: "This is a required tax: 1.45% of her gross pay." },
+            { text: "Federal income tax", value: "−$12.46", about: "This tax depends on how much she earns and the form she filled out for her employer." },
+            { text: "Health insurance", value: "−$20.00", about: "She signed up for this plan through work, so her share comes out of her pay." },
+            { text: "Net pay", value: "$300.00", about: "It's her take-home pay: $360 minus $60 of deductions. This is what reaches her bank account." },
+            { text: "Gross pay this year", value: "$1,440.00", about: "This adds up her gross pay for the whole year so far, not just this week." },
           ],
+          finds: [
+            { ask: "What did Nina earn this week, before anything came out?", line: 1 },
+            { ask: "Which deduction did Nina choose to sign up for?", line: 5 },
+            { ask: "Nina is planning what to spend. Which number should she use?", line: 6 },
+          ],
+          ending: "A pay stub has several big numbers, and only net pay is yours to spend. Nina earned $360, but a plan built on $360 would be $60 short every week.",
         },
         questions: [
           {
@@ -250,14 +348,41 @@ export const section2: Section = {
           body: "Sofia takes home $600 a month and always runs out. She writes it all down: $220 for car insurance and gas, $190 for eating out, $90 for clothes, $40 for subscriptions and $100 for savings. That's $640, a $40 deficit. Now she can see it, she trims eating out to $150 and breaks even.",
         },
         activity: {
-          kind: "scenario",
-          prompt: "You take home $500 this month, but your plan adds up to $560. How do you close the $60 gap?",
-          choices: [
-            { text: "Cut eating out by $60", outcome: "The plan balances this month, and you can do it again next month. You do have to pack more lunches." },
-            { text: "Pick up an extra shift", outcome: "It works if the hours are there and you have the time. Remember to count what you take home, not gross pay." },
-            { text: "Use $60 from savings", outcome: "The bills get paid today. If the gap comes back every month, though, your savings will run out." },
-            { text: "Put $60 on a credit card", outcome: "Nothing changes this month. Next month you have the same gap plus $60 to pay back, and maybe interest." },
+          kind: "dial",
+          prompt: "Fix a $500 plan that costs $560",
+          sliders: [
+            { name: "Extra shift, take-home pay", unit: "dollars", max: 60, step: 10, start: 0 },
+            { name: "Eating out", unit: "dollars", max: 200, step: 10, start: 180 },
+            { name: "Clothes", unit: "dollars", max: 200, step: 10, start: 100 },
+            { name: "Games and streaming", unit: "dollars", max: 200, step: 10, start: 60 },
+            { name: "Savings", unit: "dollars", max: 200, step: 10, start: 100 },
           ],
+          lines: [
+            { name: "Money coming in", unit: "dollars", base: 500, per: [1, 0, 0, 0, 0] },
+            { name: "Phone and bus pass", unit: "dollars", base: -120, per: [0, 0, 0, 0, 0] },
+            { name: "Everything else in the plan", unit: "dollars", per: [0, -1, -1, -1, -1] },
+            { name: "Left over", unit: "dollars", base: 380, per: [1, -1, -1, -1, -1] },
+          ],
+          rounds: [
+            {
+              text: "Your plan has a $60 deficit. Close the gap any way you like, but keep at least $50 for savings.",
+              goals: [
+                { on: "Left over", min: { at: 0, no: "It's still a deficit. Bring in more or plan to spend less." } },
+                { on: "Savings", min: { at: 50, no: "That takes too much from savings. Keep at least $50 there." } },
+              ],
+              why: "The plan covers everything in it now. You can earn more, spend less or do some of both.",
+            },
+            {
+              text: "The restaurant has no extra shifts this month, and a $50 school trip is coming up. Make a surplus of at least $50, and keep $50 or more for savings.",
+              goals: [
+                { on: "Extra shift, take-home pay", max: { at: 0, no: "There are no extra shifts this month, so set that to $0." } },
+                { on: "Left over", min: { at: 50, no: "Your surplus isn't $50 yet. Something in the plan has to shrink." } },
+                { on: "Savings", min: { at: 50, no: "Keep at least $50 for savings." } },
+              ],
+              why: "That's a surplus: more coming in than going out. The trip is paid for before you go.",
+            },
+          ],
+          ending: "You could also have used savings or a credit card. That covers one month, but if the gap comes back, savings run out or the debt grows. Changing the plan works again next month.",
         },
         questions: [
           {
@@ -320,21 +445,89 @@ export const section2: Section = {
           { term: "Minimum payment", meaning: "The least you must pay on a debt each month." },
           { term: "Framework", meaning: "A starting structure you can adjust to fit." },
         ],
+        warmUp: {
+          kind: "dial",
+          prompt: "Split a $2,000 paycheck",
+          sliders: [
+            { name: "Needs", unit: "dollars", max: 2000, step: 100, start: 0 },
+            { name: "Wants", unit: "dollars", max: 2000, step: 100, start: 0 },
+            { name: "Savings and extra debt payments", unit: "dollars", max: 2000, step: 100, start: 0 },
+          ],
+          lines: [
+            { name: "Share for needs", unit: "percent", per: [0.05, 0, 0] },
+            { name: "Share for wants", unit: "percent", per: [0, 0.05, 0] },
+            { name: "Share for savings and debt", unit: "percent", per: [0, 0, 0.05] },
+            { name: "Left to split", unit: "dollars", base: 2000, per: [-1, -1, -1] },
+          ],
+          rounds: [
+            {
+              text: "Priya takes home $2,000 a month. Split it 50/30/20.",
+              goals: [
+                { on: "Share for needs", min: { at: 50, no: "Needs should get 50%." }, max: { at: 50, no: "Needs should get 50%." } },
+                { on: "Share for wants", min: { at: 30, no: "Wants should get 30%." }, max: { at: 30, no: "Wants should get 30%." } },
+                { on: "Share for savings and debt", min: { at: 20, no: "Savings and debt should get 20%." }, max: { at: 20, no: "Savings and debt should get 20%." } },
+              ],
+              why: "That's $1,000 for needs, $600 for wants and $400 for savings and extra debt payments.",
+            },
+            {
+              text: "Rent goes up, and Priya's needs now cost $1,200. Cover them and still save at least 20%.",
+              goals: [
+                {
+                  on: "Needs",
+                  min: { at: 1200, no: "Her needs cost $1,200, so that has to be covered first." },
+                  max: { at: 1200, no: "That's more than her needs cost." },
+                },
+                { on: "Share for savings and debt", min: { at: 20, no: "She wants to keep saving at least 20%." } },
+                {
+                  on: "Left to split",
+                  min: { at: 0, no: "That's more than $2,000. Something has to come down." },
+                  max: { at: 0, no: "There's still money left to split." },
+                },
+              ],
+              why: "Needs take 60% now, so wants shrink. The guide bends, but Priya keeps saving.",
+            },
+            {
+              text: "Priya moves in with her aunt, and her needs drop to $400. Save at least half, and keep at least 10% for wants.",
+              goals: [
+                {
+                  on: "Needs",
+                  min: { at: 400, no: "Her needs still cost $400." },
+                  max: { at: 400, no: "Her needs only cost $400 now." },
+                },
+                { on: "Share for savings and debt", min: { at: 50, no: "She can save at least half now." } },
+                { on: "Share for wants", min: { at: 10, no: "Leave at least 10% for wants. A plan with no fun is hard to keep." } },
+                {
+                  on: "Left to split",
+                  min: { at: 0, no: "That's more than $2,000. Something has to come down." },
+                  max: { at: 0, no: "There's still money left to split." },
+                },
+              ],
+              why: "With low bills, she can save far more than 20%. That's a good time to build up savings.",
+            },
+          ],
+          ending: "The same $2,000 was split three different ways, and all three made sense. 50/30/20 is where you start, and your life decides what to change.",
+        },
         example: {
           title: "Chris splits a paycheck",
           body: "Chris takes home $2,400 a month. Half is $1,200 for needs like rent and groceries. Then 30% is $720 for wants, and 20% is $480 for savings. But Chris's needs come to $1,400. So Chris trims wants to $520 and still saves $480.",
         },
         activity: {
-          kind: "sort",
-          prompt: "Which part of 50/30/20 does it belong in?",
-          buckets: ["Needs", "Wants", "Savings and debt"],
-          items: [
-            { text: "Rent", bucket: 0, why: "Housing is something you have to pay for, so it's in the 50%." },
-            { text: "A music festival ticket", bucket: 1, why: "It's fun but optional, so it's in the 30%." },
-            { text: "Building an emergency fund", bucket: 2, why: "Money set aside for the future goes in the 20%." },
-            { text: "The minimum payment on a car loan", bucket: 0, why: "Required payments count as needs. Only extra payments go in the 20%." },
-            { text: "An extra $50 toward a credit card balance", bucket: 2, why: "Paying more than the minimum clears debt faster, so it's in the 20%." },
+          kind: "quick-call",
+          prompt: "Which part of 50/30/20 is it?",
+          jobs: [
+            { name: "Needs", icon: "need", hint: "The 50% is for things you have to pay. Could this one be skipped this month?" },
+            { name: "Wants", icon: "want", hint: "The 30% is for fun and extras. Is that what this is?" },
+            { name: "Savings and debt", icon: "save", hint: "The 20% is money set aside for later, or more than you have to pay on a debt." },
           ],
+          moments: [
+            { text: "Rent", job: 0, why: "Housing is something you have to pay for, so it's in the 50%." },
+            { text: "A music festival ticket", job: 1, why: "It's fun but optional, so it's in the 30%." },
+            { text: "$40 into an emergency fund", job: 2, why: "Money set aside for the future goes in the 20%." },
+            { text: "The minimum payment on a car loan", job: 0, why: "Required payments count as needs. Only extra payments go in the 20%." },
+            { text: "An extra $50 toward a credit card balance", job: 2, why: "Paying more than the minimum clears debt faster, so it's in the 20%." },
+            { text: "Upgrading a phone that still works", job: 1, why: "The phone you have does the job. The newer one is a want." },
+          ],
+          ending: "Debt can go in two places. The minimum payment is a need, because you have to make it. Anything extra goes in the 20%, because it gets you out of debt sooner.",
         },
         questions: [
           {

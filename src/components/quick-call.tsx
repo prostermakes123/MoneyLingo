@@ -1,13 +1,13 @@
 "use client";
 
-import { Flame, HandCoins, PiggyBank, Scale, ShieldCheck, Sparkles } from "lucide-react";
+import { BriefcaseBusiness, Flame, HandCoins, PiggyBank, Scale, ShieldCheck, Sparkles, TrendingUp, UserRound } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { GameEnd, type GameProps } from "@/components/game-end";
 import { Penny } from "@/components/penny";
 import type { Activity } from "@/content/schema";
 import { dollars } from "@/lib/finance";
 
-const icons = { pay: HandCoins, compare: Scale, save: PiggyBank, need: ShieldCheck, want: Sparkles };
+const icons = { pay: HandCoins, compare: Scale, save: PiggyBank, need: ShieldCheck, want: Sparkles, employer: BriefcaseBusiness, self: UserRound, invest: TrendingUp };
 
 /** One moment at a time: make the call and build a streak. With a wallet, the right call also moves the money. */
 export function QuickCall({

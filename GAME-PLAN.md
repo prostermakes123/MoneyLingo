@@ -1,6 +1,6 @@
 # Game plan: one or two games in every lesson
 
-Status: a proposal. Survive the Month and the games for Lessons 1 to 5 are built.
+Status: a proposal. Survive the Month and the games for Lessons 1 to 10 are built.
 
 ## New lesson shape
 
@@ -43,11 +43,11 @@ The four big games are Survive the Month (lesson 20), Credit Climb (47), Don't P
 | 3 | The History of Money | **Put in Order:** Put shells, coins, paper money, cards, the end of gold and phone payments in time order (built) |  |
 | 4 | How Money Moves Through the Economy | **What Next?:** Follow one $20 bill through five stops and reach all four parts of the economy (built) |  |
 | 5 | Needs vs. Wants | **Quick Call:** Need or want? The same item can be either (built) | **Budget Builder:** Fill a cart with $60 and see what's left out (built) |
-| 6 | Understanding Income | **What Next?:** Three uneven months of tips. Keep the bills paid |  |
-| 7 | Different Ways People Earn Money | **Quick Call:** Wages, self-employment, or money from things you own? |  |
-| 8 | Gross Income vs. Net Income | **Dial It In:** Set the deductions and watch gross pay turn into net pay | **Spot It:** Find which number on the paycheck you can really spend |
-| 9 | What Is a Budget? | **Budget Builder:** Close a $60 gap in a $500 plan |  |
-| 10 | The 50/30/20 Budgeting Framework | **Dial It In:** Split a paycheck into 50/30/20 | **Quick Call:** Need, want or savings? |
+| 6 | Understanding Income | **What Next?:** Three uneven months of tips. Keep the bills paid (built) |  |
+| 7 | Different Ways People Earn Money | **Quick Call:** Wages, self-employment, or money from things you own? (built) |  |
+| 8 | Gross Income vs. Net Income | **Dial It In:** Set the hours and retirement savings and watch gross pay turn into net pay (built) | **Spot It:** Find which number on the paycheck you can really spend (built) |
+| 9 | What Is a Budget? | **Budget Builder:** Close a $60 gap in a $500 plan (built) |  |
+| 10 | The 50/30/20 Budgeting Framework | **Dial It In:** Split a paycheck into 50/30/20, then adjust it when life changes (built) | **Quick Call:** Need, want or savings? (built) |
 | 11 | Fixed vs. Variable Expenses | **Quick Call:** Fixed or variable? |  |
 | 12 | Tracking Your Spending | **Spot It:** Find the three spending leaks in a week of purchases |  |
 | 13 | Building Your First Budget | **Budget Builder:** Give all $800 a job |  |

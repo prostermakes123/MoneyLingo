@@ -6,12 +6,15 @@ import { Activity as Keep, type ReactNode, useEffect, useRef, useState } from "r
 import { AllocateActivity, ScenarioActivity, SortActivity } from "@/components/activity";
 import { CartGame } from "@/components/cart-game";
 import { Coin } from "@/components/coin";
+import { DialGame } from "@/components/dial-game";
 import { FlowGame } from "@/components/flow-game";
+import { MonthsGame } from "@/components/months-game";
 import { OrderGame } from "@/components/order-game";
 import { Penny } from "@/components/penny";
 import { ProgressBar } from "@/components/progress-bar";
 import { QuestionCard } from "@/components/question-card";
 import { QuickCall } from "@/components/quick-call";
+import { SpotGame } from "@/components/spot-game";
 import { Stats } from "@/components/stats";
 import { TradeGame } from "@/components/trade-game";
 import type { PathUnit, Stop } from "@/content";
@@ -52,6 +55,9 @@ function ActivityStep({ activity, onContinue }: { activity: Activity; onContinue
       {activity.kind === "order" && <OrderGame activity={activity} {...game} />}
       {activity.kind === "flow" && <FlowGame activity={activity} {...game} />}
       {activity.kind === "cart" && <CartGame activity={activity} {...game} />}
+      {activity.kind === "months" && <MonthsGame activity={activity} {...game} />}
+      {activity.kind === "dial" && <DialGame activity={activity} {...game} />}
+      {activity.kind === "spot" && <SpotGame activity={activity} {...game} />}
     </div>
   );
 }

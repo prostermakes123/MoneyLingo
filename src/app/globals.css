@@ -130,7 +130,8 @@
   .choice:hover {
     background: var(--color-ground);
   }
-  .choice:has(:checked) {
+  .choice:has(:checked),
+  .choice[aria-pressed="true"] {
     border-color: var(--color-teal);
     background: #e3f7f4;
   }

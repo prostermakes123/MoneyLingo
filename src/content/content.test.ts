@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { dialMiss, playMonths } from "@/lib/games";
 import { stopContent, stops, units } from ".";
 import { sampleQuestions } from "./samples";
 import { questionSchema, unitSchema } from "./schema";
@@ -75,5 +76,32 @@ test("an ordering game isn't already in order when it's shown alphabetically", (
     if (game.kind === "order") {
       const names = game.items.map((item) => item.text);
       expect(names.toSorted((a, b) => a.localeCompare(b))).not.toEqual(names);
+    }
+});
+
+test("a months game can be won without borrowing, and can be lost", () => {
+  for (const game of activities)
+    if (game.kind === "months") {
+      const plays = game.months
+        .reduce<number[][]>((all, month) => all.flatMap((p) => month.choices.map((_, i) => [...p, i])), [[]])
+        .map((picks) => playMonths(game, picks));
+      expect(plays.some((p) => p.left >= 0 && p.owed === 0), game.prompt).toBe(true);
+      expect(plays.some((p) => p.left < 0), game.prompt).toBe(true);
+    }
+});
+
+test("every dial goal can be hit, and none starts out solved", () => {
+  for (const game of activities)
+    if (game.kind === "dial") {
+      const settings = game.sliders.reduce<number[][]>(
+        (all, { max, step }) =>
+          all.flatMap((v) => Array.from({ length: Math.floor(max / step) + 1 }, (_, i) => [...v, i * step])),
+        [[]],
+      );
+      const start = game.sliders.map((slider) => slider.start);
+      for (const [i, round] of game.rounds.entries()) {
+        expect(settings.some((v) => !dialMiss(game, i, v)), round.text).toBe(true);
+        expect(dialMiss(game, i, start), round.text).toBeDefined();
+      }
     }
 });

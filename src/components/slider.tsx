@@ -27,7 +27,7 @@ export function Slider({
     <div>
       <label htmlFor={id} className="flex justify-between gap-4 font-semibold">
         {label}
-        <span className="tabular-nums">{format(value)}</span>
+        <span className="whitespace-nowrap tabular-nums">{format(value)}</span>
       </label>
       {hint && (
         <p id={`${id}-hint`} className={`text-sm ${warn ? "font-semibold text-coral-ink" : "text-muted"}`}>

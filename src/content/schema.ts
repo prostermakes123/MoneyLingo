@@ -52,7 +52,7 @@ export const activitySchema = z.discriminatedUnion("kind", [
         .array(
           z.object({
             name: text,
-            icon: z.enum(["pay", "compare", "save", "need", "want"]),
+            icon: z.enum(["pay", "compare", "save", "need", "want", "employer", "self", "invest"]),
             term: text.optional(),
             hint: text,
           }),
@@ -135,6 +135,97 @@ export const activitySchema = z.discriminatedUnion("kind", [
     })
     .refine((a) => a.items.reduce((sum, i) => sum + (i.without ? i.price : 0), 0) <= a.budget, "the needs must fit")
     .refine((a) => a.items.reduce((sum, i) => sum + i.price, 0) > a.budget, "something has to be left out"),
+  // One choice a month, with `bills` due every month. `now` changes the money on hand, `monthly` adds a bill
+  // from this month on, and `owe` is borrowed money that still has to be paid back.
+  z.object({
+    kind: z.literal("months"),
+    prompt: text,
+    bills: z.number().positive(),
+    months: z
+      .array(
+        z.object({
+          name: text,
+          text,
+          income: z.number().nonnegative(),
+          choices: z
+            .array(
+              z.object({
+                text,
+                now: z.number().optional(),
+                monthly: z.number().positive().optional(),
+                owe: z.number().positive().optional(),
+                outcome: text,
+              }),
+            )
+            .min(2),
+        }),
+      )
+      .min(2),
+    stuck: text,
+    ending: text,
+  }),
+  // Move sliders until the numbers hit each round's goals. A line is `base` plus `per[i]` for each step of slider i,
+  // and the last line is the total. A goal is `on` a slider or line, and says what's wrong when it's missed.
+  z
+    .object({
+      kind: z.literal("dial"),
+      prompt: text,
+      sliders: z
+        .array(
+          z.object({
+            name: text,
+            unit: z.enum(["dollars", "hours"]),
+            max: z.number().positive(),
+            step: z.number().positive(),
+            start: z.number().nonnegative(),
+          }),
+        )
+        .min(1),
+      lines: z
+        .array(
+          z.object({
+            name: text,
+            unit: z.enum(["dollars", "cents", "percent"]),
+            base: z.number().optional(),
+            per: z.array(z.number()),
+          }),
+        )
+        .min(1),
+      rounds: z
+        .array(
+          z.object({
+            text,
+            goals: z
+              .array(
+                z.object({
+                  on: text,
+                  min: z.object({ at: z.number(), no: text }).optional(),
+                  max: z.object({ at: z.number(), no: text }).optional(),
+                }),
+              )
+              .min(1),
+            why: text,
+          }),
+        )
+        .min(1),
+      ending: text,
+    })
+    .refine((a) => a.lines.every((line) => line.per.length === a.sliders.length), "every line needs a number per slider")
+    .refine(
+      (a) => a.rounds.every((r) => r.goals.every((g) => [...a.sliders, ...a.lines].some(({ name }) => name === g.on))),
+      "a goal must be on a slider or a line",
+    ),
+  // Tap the right line on a document. `line` is an index into `lines`, and `about` explains a line, right or wrong.
+  z
+    .object({
+      kind: z.literal("spot"),
+      prompt: text,
+      title: text,
+      lines: z.array(z.object({ text, value: text.optional(), about: text })).min(3),
+      finds: z.array(z.object({ ask: text, line: z.number().int().nonnegative() })).min(1),
+      ending: text,
+    })
+    .refine((a) => a.finds.every((find) => find.line < a.lines.length), "line must point at a line"),
 ]);
 
 export const lessonContentSchema = z.object({
