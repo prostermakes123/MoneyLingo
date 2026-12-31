@@ -38,3 +38,42 @@ test("every ready stop has content, and question ids are unique", () => {
 test("sample questions are valid", () => {
   for (const q of sampleQuestions) expect(() => questionSchema.parse(q)).not.toThrow();
 });
+
+const activities = lessons.flatMap((stop) => {
+  const content = stopContent(stop.slug)?.content;
+  return content ? [content.activity, ...(content.warmUp ? [content.warmUp] : [])] : [];
+});
+
+test("a trading game can always be finished, whatever you trade first", () => {
+  for (const game of activities)
+    if (game.kind === "trade") {
+      const canFinish = (held: string, left: typeof game.traders): boolean => {
+        if (held === game.goal) return true;
+        const open = left.filter((trader) => trader.wants === held);
+        return open.length > 0 && open.every((t) => canFinish(t.has, left.filter((other) => other !== t)));
+      };
+      expect(canFinish(game.start, game.traders), game.prompt).toBe(true);
+    }
+});
+
+test("a money trip can reach all four parts of the economy in time", () => {
+  for (const game of activities)
+    if (game.kind === "flow") {
+      const reaches = (path: typeof game.places): boolean =>
+        new Set(path.map((place) => place.role)).size === 4 ||
+        (path.length < game.stops &&
+          path[path.length - 1].choices.some(({ to }) => {
+            const next = game.places.find((place) => place.name === to);
+            return !!next && reaches([...path, next]);
+          }));
+      expect(reaches([game.places[0]]), game.prompt).toBe(true);
+    }
+});
+
+test("an ordering game isn't already in order when it's shown alphabetically", () => {
+  for (const game of activities)
+    if (game.kind === "order") {
+      const names = game.items.map((item) => item.text);
+      expect(names.toSorted((a, b) => a.localeCompare(b))).not.toEqual(names);
+    }
+});

@@ -1,16 +1,21 @@
 "use client";
 
-import { X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import Link from "next/link";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { Activity as Keep, type ReactNode, useEffect, useRef, useState } from "react";
 import { AllocateActivity, ScenarioActivity, SortActivity } from "@/components/activity";
+import { CartGame } from "@/components/cart-game";
 import { Coin } from "@/components/coin";
+import { FlowGame } from "@/components/flow-game";
+import { OrderGame } from "@/components/order-game";
 import { Penny } from "@/components/penny";
 import { ProgressBar } from "@/components/progress-bar";
 import { QuestionCard } from "@/components/question-card";
+import { QuickCall } from "@/components/quick-call";
 import { Stats } from "@/components/stats";
+import { TradeGame } from "@/components/trade-game";
 import type { PathUnit, Stop } from "@/content";
-import type { LessonContent, Question } from "@/content/schema";
+import type { Activity, LessonContent, Question } from "@/content/schema";
 import { nextStop, saveScore, saveToday, stopsIn, stopState, useProgress } from "@/lib/progress";
 import { answer, PASS_PERCENT, percent, type Quiz, startQuiz } from "@/lib/quiz";
 import { allDone, getBadges, stopXp } from "@/lib/rewards";
@@ -30,7 +35,33 @@ function StepHeading({ focus = true, children }: { focus?: boolean; children: Re
   );
 }
 
-/** Lessons go learn, example, activity, quiz. Checkpoints have no `content` and are only the quiz. */
+/** One activity or game. Playing again changes the key, so everything inside starts fresh. */
+function ActivityStep({ activity, onContinue }: { activity: Activity; onContinue: () => void }) {
+  const [round, setRound] = useState(0);
+  const game = { onContinue, onReplay: () => setRound(round + 1) };
+  return (
+    <div key={round} className="card">
+      <div className="p-5 pb-0 sm:p-8 sm:pb-0">
+        <StepHeading>{activity.prompt}</StepHeading>
+      </div>
+      {activity.kind === "sort" && <SortActivity activity={activity} onContinue={onContinue} />}
+      {activity.kind === "scenario" && <ScenarioActivity activity={activity} onContinue={onContinue} />}
+      {activity.kind === "allocate" && <AllocateActivity activity={activity} onContinue={onContinue} />}
+      {activity.kind === "quick-call" && <QuickCall activity={activity} {...game} />}
+      {activity.kind === "trade" && <TradeGame activity={activity} {...game} />}
+      {activity.kind === "order" && <OrderGame activity={activity} {...game} />}
+      {activity.kind === "flow" && <FlowGame activity={activity} {...game} />}
+      {activity.kind === "cart" && <CartGame activity={activity} {...game} />}
+    </div>
+  );
+}
+
+/** A step you've reached stays mounted while hidden, so going back never loses a game or an answer. */
+function Step({ at, step, furthest, children }: { at: number; step: number; furthest: number; children: ReactNode }) {
+  return at <= furthest && <Keep mode={at === step ? "visible" : "hidden"}>{children}</Keep>;
+}
+
+/** Lessons go learn, an optional warm-up game, example, activity, quiz. Checkpoints have no `content` and are only the quiz. */
 export function LessonPlayer({
   stop,
   path,
@@ -44,6 +75,7 @@ export function LessonPlayer({
 }) {
   const progress = useProgress();
   const [step, setStep] = useState(0);
+  const [furthest, setFurthest] = useState(0);
   const [quiz, setQuiz] = useState(() => startQuiz(questions));
   const [reward, setReward] = useState<{ saved: boolean; xp: number; mastered: boolean; badges: Badge[] } | null>(null);
 
@@ -63,11 +95,16 @@ export function LessonPlayer({
     );
   }
 
-  const intro = content ? 3 : 0;
+  const steps = content ? ["learn", ...(content.warmUp ? ["warm-up"] : []), "example", "activity"] : [];
+  const intro = steps.length;
   const answered = quiz.total - quiz.queue.length;
   const finished = quiz.queue.length === 0;
   const passed = !!content || percent(quiz) >= PASS_PERCENT;
-  const advance = () => setStep(step + 1);
+  const at = (name: string) => ({ at: steps.indexOf(name), step, furthest });
+  const advance = () => {
+    setStep(step + 1);
+    setFurthest(Math.max(furthest, step + 1));
+  };
 
   const finish = (result: Quiz) => {
     saveToday(); // A failed checkpoint is still a day of learning.
@@ -98,7 +135,7 @@ export function LessonPlayer({
         </Link>
         <ProgressBar
           label={content ? "Lesson progress" : "Checkpoint progress"}
-          value={Math.min(step, intro) + answered}
+          value={furthest + answered}
           max={intro + quiz.total}
         />
       </div>
@@ -106,74 +143,87 @@ export function LessonPlayer({
         {stop.number ? `Lesson ${stop.number}: ` : ""}
         {stop.title}
       </h1>
+      {step > 0 && !finished && (
+        <button
+          type="button"
+          onClick={() => setStep(step - 1)}
+          className="mt-1 -ml-2 flex min-h-11 items-center gap-2 rounded-xl px-2 font-semibold text-navy hover:bg-white"
+        >
+          <ArrowLeft aria-hidden className="size-5" />
+          Back to the {{ learn: "lesson", example: "example" }[steps[step - 1]] ?? "activity"}
+        </button>
+      )}
 
       <div className="mt-3">
-        {content && step === 0 && (
-          <div className="card p-5 sm:p-8">
-            <StepHeading focus={false}>{stop.title}</StepHeading>
-            <p className="mt-2 text-sm text-muted">About {content.minutes} minutes. By the end you can:</p>
-            <ul className="mt-1 list-disc pl-5 text-sm text-muted">
-              {content.objectives.map((objective) => (
-                <li key={objective}>{objective}</li>
-              ))}
-            </ul>
-            <div className="mt-6 space-y-4 text-lg">
-              {content.explanation.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+        {content && (
+          <Step {...at("learn")}>
+            <div className="card p-5 sm:p-8">
+              <StepHeading focus={furthest > 0}>{stop.title}</StepHeading>
+              <p className="mt-2 text-sm text-muted">About {content.minutes} minutes. By the end you can:</p>
+              <ul className="mt-1 list-disc pl-5 text-sm text-muted">
+                {content.objectives.map((objective) => (
+                  <li key={objective}>{objective}</li>
+                ))}
+              </ul>
+              <div className="mt-6 space-y-4 text-lg">
+                {content.explanation.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+              <h3 className="mt-8 text-lg">Key words</h3>
+              <dl className="mt-3 space-y-3">
+                {content.vocabulary.map(({ term, meaning }) => (
+                  <div key={term} className="rounded-xl bg-ground px-4 py-3">
+                    <dt className="font-bold text-navy">{term}</dt>
+                    <dd>{meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+              <button type="button" onClick={advance} className="btn btn-primary mt-8 w-full">Continue</button>
             </div>
-            <h3 className="mt-8 text-lg">Key words</h3>
-            <dl className="mt-3 space-y-3">
-              {content.vocabulary.map(({ term, meaning }) => (
-                <div key={term} className="rounded-xl bg-ground px-4 py-3">
-                  <dt className="font-bold text-navy">{term}</dt>
-                  <dd>{meaning}</dd>
-                </div>
-              ))}
-            </dl>
-            <button type="button" onClick={advance} className="btn btn-primary mt-8 w-full">Continue</button>
-          </div>
+          </Step>
         )}
 
-        {content && step === 1 && (
-          <div className="card p-5 sm:p-8">
-            <StepHeading>{content.example.title}</StepHeading>
-            <div className="mt-5 flex flex-col gap-5 sm:flex-row">
-              <Penny className="size-20 shrink-0" />
-              <p className="text-lg">{content.example.body}</p>
-            </div>
-            <button type="button" onClick={advance} className="btn btn-primary mt-8 w-full">Continue</button>
-          </div>
+        {content?.warmUp && (
+          <Step {...at("warm-up")}>
+            <ActivityStep activity={content.warmUp} onContinue={advance} />
+          </Step>
         )}
 
-        {content && step === 2 && (
-          <div className="card">
-            <div className="p-5 pb-0 sm:p-8 sm:pb-0">
-              <StepHeading>{content.activity.prompt}</StepHeading>
+        {content && (
+          <Step {...at("example")}>
+            <div className="card p-5 sm:p-8">
+              <StepHeading>{content.example.title}</StepHeading>
+              <div className="mt-5 flex flex-col gap-5 sm:flex-row">
+                <Penny className="size-20 shrink-0" />
+                <p className="text-lg">{content.example.body}</p>
+              </div>
+              <button type="button" onClick={advance} className="btn btn-primary mt-8 w-full">Continue</button>
             </div>
-            {content.activity.kind === "sort" ? (
-              <SortActivity activity={content.activity} onContinue={advance} />
-            ) : content.activity.kind === "allocate" ? (
-              <AllocateActivity activity={content.activity} onContinue={advance} />
-            ) : (
-              <ScenarioActivity activity={content.activity} onContinue={advance} />
-            )}
-          </div>
+          </Step>
         )}
 
-        {step >= intro && !finished && (
-          <div className="card">
-            <QuestionCard
-              key={quiz.turn}
-              question={quiz.queue[0]}
-              autoFocus={step > 0 || quiz.turn > 0}
-              onContinue={(correct) => {
-                const result = answer(quiz, correct, !!content);
-                setQuiz(result);
-                if (result.queue.length === 0) finish(result);
-              }}
-            />
-          </div>
+        {content && (
+          <Step {...at("activity")}>
+            <ActivityStep activity={content.activity} onContinue={advance} />
+          </Step>
+        )}
+
+        {!finished && (
+          <Step at={intro} step={step} furthest={furthest}>
+            <div className="card">
+              <QuestionCard
+                key={quiz.turn}
+                question={quiz.queue[0]}
+                autoFocus={step > 0 || quiz.turn > 0}
+                onContinue={(correct) => {
+                  const result = answer(quiz, correct, !!content);
+                  setQuiz(result);
+                  if (result.queue.length === 0) finish(result);
+                }}
+              />
+            </div>
+          </Step>
         )}
 
         {finished && (

@@ -24,15 +24,25 @@ export const section1: Section = {
           body: "Jada earns $45 babysitting. She compares two phone cases, one for $15 and one for $22, and buys the $15 one. She keeps the other $30 for a school trip in the spring. In one day, money helped her compare, pay and save.",
         },
         activity: {
-          kind: "sort",
-          prompt: "Which job is money doing?",
-          buckets: ["Paying", "Comparing", "Saving"],
-          items: [
-            { text: "You tap your card to buy a sandwich", bucket: 0, why: "You're swapping money for something, so it's working as payment." },
-            { text: "You check whether a $60 or $75 backpack is the better deal", bucket: 1, why: "Prices let you measure two things on the same scale." },
-            { text: "You keep $100 of birthday money for next summer", bucket: 2, why: "The money is holding value until you need it." },
-            { text: "You pay a friend back for a movie ticket", bucket: 0, why: "Your friend accepts money to settle what you owe, so it's payment." },
+          kind: "quick-call",
+          prompt: "Mia has $60 for the week. Which job is her money doing?",
+          wallet: { person: "Mia", amount: 60 },
+          jobs: [
+            { name: "Paying", icon: "pay", term: "Medium of exchange", hint: "When money pays, it goes to someone else. Did Mia hand any over?" },
+            { name: "Comparing", icon: "compare", term: "Unit of account", hint: "Comparing only looks at prices. Here, Mia's money moves." },
+            { name: "Saving", icon: "save", term: "Store of value", hint: "Saving means putting money away for later. Is that what Mia did?" },
           ],
+          moments: [
+            { day: "Monday", text: "Mia buys a $5 smoothie after school.", job: 0, amount: 5, why: "The shop takes her $5 and she gets a smoothie. That's payment." },
+            { day: "Tuesday", text: "She sees the same hoodie for $30 in one shop and $24 in another.", job: 1, amount: 0, why: "Prices show her which one costs less. Her wallet didn't change." },
+            { day: "Wednesday", text: "She puts $10 in a jar for a summer trip.", job: 2, amount: 10, why: "The jar holds the value of that $10 until summer." },
+            { day: "Thursday", text: "Her brother bought her movie ticket. She gives him the $8 she owes.", job: 0, amount: 8, why: "Her brother accepts the money, and the debt is settled. That's payment too." },
+            { day: "Friday", text: "She works out that one concert ticket costs as much as six lunches.", job: 1, amount: 0, why: "Prices let her measure two very different things on one scale." },
+            { day: "Saturday", text: "She goes back for the $24 hoodie and takes it home.", job: 0, amount: 24, why: "Earlier she only compared. This time $24 left her wallet." },
+            { day: "Sunday", text: "She could spend her last $13 today. She adds it to the jar instead.", job: 2, amount: 13, why: "She'll be able to use that $13 later, so the money is storing value." },
+            { day: "Sunday night", text: "A friend wants $23 for an old game. Mia looks it up and finds it for $15.", job: 1, amount: 0, why: "She checked one price against another and kept her money." },
+          ],
+          ending: "In one week, Mia's $60 did all three jobs:",
         },
         questions: [
           {
@@ -100,13 +110,18 @@ export const section1: Section = {
           body: "Theo fixes bikes and wants a haircut. The barber doesn't own a bike, so there's nothing to trade. But a neighbor pays Theo $25 to fix a flat tire, and Theo uses that money at the barber shop. The barber never needed a bike repair at all.",
         },
         activity: {
-          kind: "scenario",
-          prompt: "There's no money today. You have a dozen fresh eggs and you want a used calculator. What do you try?",
-          choices: [
-            { text: "Offer the eggs to the calculator's owner", outcome: "The owner is allergic to eggs. You each need to want what the other has, and that's rare." },
-            { text: "Trade the eggs for bread, then offer the bread", outcome: "It works after two extra trades and an afternoon of asking around. Each step costs time." },
-            { text: "Promise to bring eggs every week", outcome: "The owner has to trust you, and you both have to remember the deal. That's a kind of borrowing, and it's hard with strangers." },
+          kind: "trade",
+          prompt: "There's no money today. Turn a dozen eggs into a calculator.",
+          start: "a dozen eggs",
+          goal: "a calculator",
+          traders: [
+            { name: "Dev", has: "a calculator", wants: "a warm scarf", no: "I can't use that. My neck is freezing, though." },
+            { name: "Joe", has: "a watermelon", wants: "a dozen eggs", no: "No thanks. I was hoping to make omelets." },
+            { name: "Lena", has: "a warm scarf", wants: "a loaf of bread", no: "Sorry, I just need something for sandwiches." },
+            { name: "Omar", has: "a loaf of bread", wants: "a dozen eggs", no: "I can't bake with that. I'm out of eggs." },
+            { name: "Ari", has: "a dozen eggs", wants: "a watermelon", no: "Not today. I promised to bring fruit to a picnic." },
           ],
+          ending: "With money, it's two steps: sell the eggs to anyone who wants them, then pay Dev. Dev doesn't have to want eggs, and you don't have to find out who wants a scarf. You could also save some of the money, which is hard to do with half a watermelon.",
         },
         questions: [
           {
@@ -174,15 +189,19 @@ export const section1: Section = {
           body: "Mei's great-grandmother paid with coins and bills. Her grandmother wrote checks. Her dad swipes a card. Mei taps her phone. The tools changed, but all four were spending dollars that other people agreed to accept.",
         },
         activity: {
-          kind: "sort",
-          prompt: "Is it commodity money or fiat money?",
-          buckets: ["Commodity", "Fiat"],
+          kind: "order",
+          prompt: "Build the history of money, from oldest to newest.",
+          first: "Which came first?",
+          next: "What came next?",
           items: [
-            { text: "An ancient silver coin", bucket: 0, why: "The silver is worth something even if nobody accepts the coin." },
-            { text: "A $20 bill today", bucket: 1, why: "It isn't backed by gold. Its value comes from trust in the government and from people accepting it." },
-            { text: "Blocks of salt used for trade", bucket: 0, why: "Salt is useful by itself, for example to keep food from spoiling." },
-            { text: "A euro banknote", bucket: 1, why: "The paper is worth almost nothing. Trust and acceptance give it value." },
+            { text: "Shells used as money", when: "More than 3,000 years ago", why: "Cowrie shells were used in ancient China. They're commodity money.", hint: "Shells are older than this spot." },
+            { text: "Metal coins made in Lydia", when: "More than 2,500 years ago", why: "The metal was valuable by itself, so coins were commodity money too.", hint: "People were using things from nature as money before they made coins." },
+            { text: "Paper money issued by China's government", when: "About 1,000 years ago", why: "Paper is much lighter to carry than a pile of coins.", hint: "Paper money is old, but metal was used before it." },
+            { text: "The first credit cards", when: "The 1950s", why: "You could pay without carrying cash, and settle up later.", hint: "Cards need companies and records to track who owes what. Something simpler came first." },
+            { text: "The U.S. dollar's last link to gold ends", when: "1971", why: "Since then the dollar has been fully fiat money. Trust and acceptance give it value.", hint: "This is more recent than it sounds. Your grandparents may remember it." },
+            { text: "Tapping a phone to pay", when: "The 2010s", why: "It's a new way to move the same dollars.", hint: "This needs a smartphone, so it can't be next yet." },
           ],
+          ending: "The form keeps changing, from shells to a tap. One thing stays the same: it works because other people accept it.",
         },
         questions: [
           {
@@ -250,13 +269,99 @@ export const section1: Section = {
           body: "Omar spends $20 at Rosa's Pizza. Rosa puts some toward her cook's paycheck, some toward flour from a local mill, and some toward taxes. The cook spends part of that paycheck on new sneakers. Omar's $20 is already on its third stop.",
         },
         activity: {
-          kind: "scenario",
-          prompt: "You own Rosa's Pizza, and a busy month leaves you $1,000 extra. Where do you send it?",
-          choices: [
-            { text: "Hire a student for weekend shifts", outcome: "The $1,000 becomes a household's income. The student spends some at other shops, and those shops earn more too." },
-            { text: "Buy a better oven", outcome: "The money goes to another business, which pays its own workers and suppliers. You can also make more pizza." },
-            { text: "Save it at the bank", outcome: "The bank can lend much of it out, maybe to someone opening a bakery. You keep a cushion for slow months." },
+          kind: "flow",
+          prompt: "Omar's $20 bill is at Rosa's Pizza. Where does it go next?",
+          stops: 5,
+          places: [
+            {
+              name: "Rosa's Pizza",
+              role: "business",
+              text: "Omar's spending is Rosa's income. Now she has bills of her own.",
+              choices: [
+                { text: "Pay Sam, the cook", to: "Sam" },
+                { text: "Pay the sales tax she collected", to: "The town" },
+                { text: "Deposit it at the bank", to: "River Bank" },
+              ],
+            },
+            {
+              name: "Sam",
+              role: "household",
+              text: "It's part of a paycheck, and Sam decides what to do with it.",
+              choices: [
+                { text: "Buy sneakers at Nina's Shoes", to: "Nina's Shoes" },
+                { text: "Put it in a savings account", to: "River Bank" },
+                { text: "Leave it in a drawer" },
+              ],
+            },
+            {
+              name: "River Bank",
+              role: "bank",
+              text: "The bank keeps some cash ready and lends much of the rest.",
+              choices: [
+                { text: "Lend it to Nina's Shoes to buy stock", to: "Nina's Shoes" },
+                { text: "Lend it to Lee for a car repair", to: "Lee" },
+              ],
+            },
+            {
+              name: "The town",
+              role: "government",
+              text: "Taxes pay for things people share, like parks and roads.",
+              choices: [
+                { text: "Pay Lee, who takes care of the park", to: "Lee" },
+                { text: "Pay Garcia Paving to fix a road", to: "Garcia Paving" },
+              ],
+            },
+            {
+              name: "Nina's Shoes",
+              role: "business",
+              text: "The shop needs workers, and it owes taxes too.",
+              choices: [
+                { text: "Pay Ana, who works weekends", to: "Ana" },
+                { text: "Pay the shop's taxes", to: "The town" },
+              ],
+            },
+            {
+              name: "Lee",
+              role: "household",
+              text: "Lee has the $20 now, and a list of things to pay for.",
+              choices: [
+                { text: "Buy groceries at Green Market", to: "Green Market" },
+                { text: "Pay a tax bill", to: "The town" },
+                { text: "Put it in a savings account", to: "River Bank" },
+              ],
+            },
+            {
+              name: "Ana",
+              role: "household",
+              text: "Ana worked for this $20, and it's Friday.",
+              choices: [
+                { text: "Buy lunch at Green Market", to: "Green Market" },
+                { text: "Put it in a savings account", to: "River Bank" },
+                { text: "Leave it in a drawer" },
+              ],
+            },
+            {
+              name: "Garcia Paving",
+              role: "business",
+              text: "The road is fixed. Now the company pays its own costs.",
+              choices: [
+                { text: "Pay Ana, who drives the truck during the week", to: "Ana" },
+                { text: "Deposit it at the bank", to: "River Bank" },
+              ],
+            },
+            {
+              name: "Green Market",
+              role: "business",
+              text: "One more sale. The market has shelves to fill and people to pay.",
+              choices: [
+                { text: "Pay Lee, who stocks shelves at night", to: "Lee" },
+                { text: "Pay the market's taxes", to: "The town" },
+                { text: "Deposit it at the bank", to: "River Bank" },
+              ],
+            },
           ],
+          stopped: "The trip ends in a drawer. The money is still there to use later, but while it sits there, it can't become anyone else's income.",
+          ending: "It's the same $20 at every stop. When it was spent, it became someone else's income. That's the circular flow.",
         },
         questions: [
           {
@@ -306,7 +411,7 @@ export const section1: Section = {
       slug: "needs-vs-wants",
       title: "Needs vs. Wants",
       content: {
-        minutes: 4,
+        minutes: 5,
         objectives: ["Tell a need from a want", "Explain why the same item can be either one"],
         explanation: [
           "A need is something you must have to live safely and do what you're responsible for, like food, housing, basic clothing or a way to get to work.",
@@ -318,20 +423,43 @@ export const section1: Section = {
           { term: "Want", meaning: "Something you'd like but can go without." },
           { term: "Prioritize", meaning: "To decide what comes first." },
         ],
+        warmUp: {
+          kind: "quick-call",
+          prompt: "Is it a need or a want for this person?",
+          jobs: [
+            { name: "Need", icon: "need", hint: "A need is about health, safety or responsibilities. What happens here without it?" },
+            { name: "Want", icon: "want", hint: "A want is something you could go without. Could this person?" },
+          ],
+          moments: [
+            { text: "Nora's doctor prescribes an inhaler.", job: 0, why: "Her health depends on it." },
+            { text: "Kofi's phone works fine. A new model comes out.", job: 1, why: "The phone he has already does the job." },
+            { text: "Lin takes online classes and has no computer. She finds a basic laptop.", job: 0, why: "She can't do her schoolwork without one, and a basic one is enough." },
+            { text: "Ray has a laptop that runs well. He finds a faster one for games.", job: 1, why: "It's the same kind of item as Lin's, but Ray can go without it." },
+            { text: "Ada takes the bus to work. Her pass runs out tomorrow.", job: 0, why: "Without it she can't get to work and earn her pay." },
+            { text: "Joe lives next door to his job. He thinks about a bus pass for trips to the mall.", job: 1, why: "It's the same pass, but Joe doesn't depend on it." },
+            { text: "Winter is here and Eli's only coat won't close. He finds a warm one for $45.", job: 0, why: "Staying warm is about health and safety." },
+            { text: "Eli also sees a $190 designer coat. Is the extra $145 a need or a want?", job: 1, why: "The $45 coat covers the need. Everything above that pays for the brand." },
+          ],
+          ending: "A laptop, a bus pass and a coat were each a need in one case and a want in another. It depends on the person, so ask what happens without it.",
+        },
         example: {
           title: "Priya's running shoes",
           body: "Priya joins the track team, and her old shoes have holes in them. She needs running shoes. A $55 pair does the job. The $140 pair comes in her favorite color. The first $55 covers the need, and the other $85 would be paying for a want.",
         },
         activity: {
-          kind: "sort",
-          prompt: "Sort each one for someone on a tight budget.",
-          buckets: ["Need", "Want"],
+          kind: "cart",
+          prompt: "You have $60 until payday. What goes in the cart?",
+          budget: 60,
           items: [
-            { text: "Basic groceries for the week", bucket: 0, why: "Everyone has to eat, so basic food is a need." },
-            { text: "Concert tickets", bucket: 1, why: "They'd be fun, but you'd be safe and healthy without them." },
-            { text: "A bus pass to get to work", bucket: 0, why: "Without it you couldn't earn your pay, so it's a need here." },
-            { text: "A new phone when yours works fine", bucket: 1, why: "Your current phone already does the job, so the upgrade is a want." },
+            { name: "Movie ticket", price: 12 },
+            { name: "Groceries for the week", price: 28, without: "There's nothing to eat by Wednesday." },
+            { name: "Phone case", price: 10 },
+            { name: "Bus pass to get to work", price: 14, without: "There's no way to get to work, so there's no next paycheck." },
+            { name: "Hoodie on sale", price: 25 },
+            { name: "Soap and toothpaste", price: 6, without: "You need to stay clean and healthy, and you've run out of something basic." },
+            { name: "Iced coffee", price: 5 },
           ],
+          ending: "Needs came to $48, which left $12 for wants. Wants aren't bad. They come after needs, and the rest can wait for another payday.",
         },
         questions: [
           {

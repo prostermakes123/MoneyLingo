@@ -40,6 +40,101 @@ export const activitySchema = z.discriminatedUnion("kind", [
         .min(3),
     })
     .refine((a) => a.categories.reduce((sum, c) => sum + c.min, 0) <= a.income, "minimums must fit the income"),
+  // One moment at a time: name the job, or the group, it belongs to. `job` is an index into `jobs`.
+  // With a `wallet`, a right call also moves that person's money.
+  z
+    .object({
+      kind: z.literal("quick-call"),
+      prompt: text,
+      wallet: z.object({ person: text, amount: z.number().positive() }).optional(),
+      // `hint` is shown when this job is the wrong call, so it can't give the answer away.
+      jobs: z
+        .array(
+          z.object({
+            name: text,
+            icon: z.enum(["pay", "compare", "save", "need", "want"]),
+            term: text.optional(),
+            hint: text,
+          }),
+        )
+        .min(2)
+        .max(3),
+      moments: z
+        .array(
+          z.object({
+            day: text.optional(),
+            text,
+            job: z.number().int().nonnegative(),
+            amount: z.number().nonnegative().optional(),
+            why: text,
+          }),
+        )
+        .min(3),
+      ending: text,
+    })
+    .refine((a) => a.moments.every((m) => m.job < a.jobs.length), "job must point at a job")
+    .refine(
+      (a) => !a.wallet || a.moments.every((m) => (a.jobs[m.job]?.icon === "compare") === !m.amount),
+      "comparing moves no money, and paying and saving always do",
+    )
+    .refine(
+      (a) => !a.wallet || a.moments.reduce((sum, m) => sum + (m.amount ?? 0), 0) <= a.wallet.amount,
+      "the wallet can't go below zero",
+    ),
+  // Swap from `start` to `goal`. Each trader swaps once, and says `no` to anything they don't want.
+  z.object({
+    kind: z.literal("trade"),
+    prompt: text,
+    start: text,
+    goal: text,
+    traders: z.array(z.object({ name: text, has: text, wants: text, no: text })).min(2),
+    ending: text,
+  }),
+  // Pick what comes next. `items` are in the right order, and `hint` is for picking one too early.
+  z.object({
+    kind: z.literal("order"),
+    prompt: text,
+    first: text,
+    next: text,
+    items: z.array(z.object({ text, when: text, why: text, hint: text })).min(3),
+    ending: text,
+  }),
+  // Follow one bill from place to place, starting at the first. A choice with no `to` keeps it, which ends the trip.
+  z
+    .object({
+      kind: z.literal("flow"),
+      prompt: text,
+      stops: z.number().int().min(4),
+      places: z
+        .array(
+          z.object({
+            name: text,
+            role: z.enum(["household", "business", "bank", "government"]),
+            text,
+            choices: z.array(z.object({ text, to: text.optional() })).min(2),
+          }),
+        )
+        .min(4),
+      stopped: text,
+      ending: text,
+    })
+    .refine(
+      (a) => a.places.every((p) => p.choices.every((c) => !c.to || a.places.some((q) => q.name === c.to))),
+      "every choice must lead to a place",
+    ),
+  // Fill a cart: all the needs have to fit, but everything together can't. A need says what happens `without` it.
+  z
+    .object({
+      kind: z.literal("cart"),
+      prompt: text,
+      budget: z.number().positive(),
+      items: z
+        .array(z.object({ name: text, price: z.number().positive(), without: text.optional() }))
+        .min(4),
+      ending: text,
+    })
+    .refine((a) => a.items.reduce((sum, i) => sum + (i.without ? i.price : 0), 0) <= a.budget, "the needs must fit")
+    .refine((a) => a.items.reduce((sum, i) => sum + i.price, 0) > a.budget, "something has to be left out"),
 ]);
 
 export const lessonContentSchema = z.object({
@@ -48,6 +143,8 @@ export const lessonContentSchema = z.object({
   objectives: z.array(text).min(1),
   explanation: z.array(text).min(1),
   vocabulary: z.array(z.object({ term: text, meaning: text })).min(1),
+  // An optional first game, played before the example.
+  warmUp: activitySchema.optional(),
   example: z.object({ title: text, body: text }),
   activity: activitySchema,
   // Slug of a simulator to offer when the lesson is finished.
