@@ -23,6 +23,7 @@ No environment variables are needed.
 - `src/content/town.ts`: the jobs, homes, things to buy and surprises in Your town. Its rules are in `src/lib/town.ts`.
 - `src/content/week.ts`: prices and events in the "First week on your own" simulation, a stop in Unit 1. Its rules are in `src/lib/week.ts`.
 - `src/content/payday.ts`: pay, bills and events in the "Payday" simulation. Its rules are in `src/lib/payday.ts`.
+- `src/content/debts.ts`: debts, offers and surprises in "Debt Monsters", a stop in Unit 3. Its rules are in `src/lib/debts.ts`.
 - `src/content/month-events.ts`: the surprises in the Survive the Month game. Its rules are in `src/lib/month.ts`.
 - `src/content/schema.ts`: the shape every lesson and question must have
 

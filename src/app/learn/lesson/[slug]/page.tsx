@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
+import { DebtMonsters } from "@/components/simulators/debt-monsters";
 import { PaydaySimulation } from "@/components/simulators/payday";
 import { WeekSimulation } from "@/components/simulators/week";
 import { path, stopContent, stops } from "@/content";
@@ -8,6 +9,7 @@ import { path, stopContent, stops } from "@/content";
 const simulations: Record<string, typeof WeekSimulation> = {
   "money-basics-simulation-1": WeekSimulation,
   "money-basics-simulation-2": PaydaySimulation,
+  "credit-debt-simulation-4": DebtMonsters,
 };
 
 // Lessons that aren't written yet have no page.

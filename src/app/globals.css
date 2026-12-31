@@ -151,8 +151,21 @@
     background: var(--color-coral-wash);
   }
 
+  .hit {
+    animation: hit 300ms ease-out;
+  }
+
   .feedback {
     animation: rise 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes hit {
+  25% {
+    transform: translateX(-8px) rotate(-6deg);
+  }
+  60% {
+    transform: translateX(6px) rotate(4deg);
   }
 }
 

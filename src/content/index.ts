@@ -28,7 +28,9 @@ export const path = units.map(({ slug, title, summary, color, icon, sections }) 
       number: ++count,
     }));
     if (section.simulation) {
-      stops.push({ slug: `${slug}-simulation-${i + 1}`, title: section.simulation, ready: true, number: null, simulation: true });
+      // It comes last, or just before the unit challenge.
+      const at = i < 3 ? stops.length : stops.length - 1;
+      stops.splice(at, 0, { slug: `${slug}-simulation-${i + 1}`, title: section.simulation, ready: true, number: null, simulation: true });
     }
     // The fourth section ends in the unit challenge, which is its last lesson.
     if (i < 3) {

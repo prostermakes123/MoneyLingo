@@ -1,17 +1,28 @@
 # Game plan: one or two games in every lesson
 
-Status: the games for Lessons 1 to 10, the first two simulation stops, Survive the Month and Your town are built.
+Status: the games for Lessons 1 to 10, the first two big games on the path, Debt Monsters, Survive the Month and Your town are built.
 
-## Simulation stops
+## Big games on the path
 
-Each group of five lessons leads to a simulation, where students use those lessons together instead of answering questions. It's a stop on the path, just before the checkpoint quiz, and it has to be passed to move on. Every goal comes from one of the lessons, and a missed goal links back to it.
+About one every ten lessons: one halfway through a unit and one just before its final challenge. Students use the last ten lessons together, and have to pass to move on. Every goal comes from one of the lessons, and a missed goal links back to it.
 
-| Unit 1 stop | What you do | Lessons |
-|---|---|---|
-| **First week on your own** (built) | Make $120 last seven days: cover needs, handle a surprise, have fun and save | 1 to 5 |
-| **Payday** (built) | Pay changes every week. Pick extra work, check the pay slip, split it into jars and live on them | 6 to 10 |
-| **Make it last** | Track spending around fixed bills, find the better buy and choose what to give up | 11 to 15 |
-| **The full month** | Everything together, inside Lesson 20 | 16 to 20 |
+**No two play the same way.** Before building one, check this table. If it's another "pick an option, watch your money" week, find a different idea.
+
+| Unit | After lesson | Big game | Kind of game | What you do |
+|---|---|---|---|---|
+| 1 | 5 | **First week on your own** (built) | Life sim | Make $120 last seven days |
+| 1 | 10 | **Payday** (built) | Life sim | Earn uneven pay, check the slip and live on your jars |
+| 1 | 20 | **Survive the Month** (built, on the Play page) | Life sim | Get through a month of bills and surprises. Still to be added to Lesson 20 |
+| 2 | 30 | **The Missing $83** | Detective case | Search a statement, receipts and texts, connect the clues and name who took the money |
+| 2 | 39 | **Time Machine** | Cause-and-effect puzzle | Jump between ages 16 and 66, change one habit and watch the future change |
+| 3 | 50 | **Credit Climb** | Climbing game | Pick a route up a wall where each hold is a credit choice. Bad holds cost height |
+| 3 | 59 | **Debt Monsters** (built) | Turn-based battle | Each debt is a monster that grows by its interest rate. Choose who to hit with each payment |
+| 4 | 70 | **Open the Market** | Matching puzzle | You run the exchange. Match buyers with sellers and see how news moves the price |
+| 4 | 79 | **Don't Panic** | Nerve test | Build a mix, then hold, sell or add as 20 made-up years unfold |
+| 5 | 90 | **The Tax Desk** | Paperwork inspector | People bring you W-2s, W-4s and pay stubs. Approve them or find what's wrong |
+| 5 | 99 | **Storm Season** | Defense game | Place insurance on a home, car and family, then see what a rough year gets through |
+| 6 | 110 | **Two Lives** | Board game | Move two friends along different paths after high school and compare where they land |
+| 6 | 119 | **Move-In Day** | Escape room | Find the lease trap, the fake listing and the car's real cost to get the keys |
 
 **Later:** Your town, on the Play page, is an open-ended version. It could become one town that grows with every unit.
 
@@ -38,14 +49,14 @@ Lessons stay at 3 to 5 minutes. Unit challenges can take up to 10. Checkpoints d
 | Game | How it plays | Times used |
 |---|---|---|
 | **Quick Call** | Cards come one at a time. Make the call, see why, build a streak. | 40 |
-| **Dial It In** | Move a slider until the numbers hit a target. | 35 |
+| **Dial It In** | Move a slider until the numbers hit a target. | 36 |
 | **Spot It** | Tap the mistake, trap or key number on a pay stub, statement, ad or message. | 22 |
 | **What Next?** | A short story with choices. Money and results carry over. | 23 |
 | **Put in Order** | Put steps or events in the right order. | 11 |
 | **Budget Builder** | Give every dollar a job, with bills to cover. | 9 |
-| **Big game** | A longer game of its own, also on the Play page. | 4 |
+| **Big game** | A longer game inside a lesson, also on the Play page. | 2 |
 
-The four big games are Survive the Month (lesson 20), Credit Climb (47), Don't Panic (77) and Run a Food Stand (118).
+The two big games inside lessons are Survive the Month (20) and Run a Food Stand (118).
 
 ## Unit 1: Money Basics & Budgeting
 
@@ -107,7 +118,7 @@ The four big games are Survive the Month (lesson 20), Credit Climb (47), Don't P
 | 44 | How Credit Cards Work | **Put in Order:** Put purchase, statement, due date and interest in order |  |
 | 45 | Understanding Credit Limits | **Dial It In:** Pay down the card until utilization is under 30% |  |
 | 46 | What Is a Credit Score? | **Quick Call:** Used in your score or not? |  |
-| 47 | The Main Factors Behind Credit Scores | **Big game:** Credit Climb: two years of choices | **Quick Call:** Helps, hurts or no effect? |
+| 47 | The Main Factors Behind Credit Scores | **Quick Call:** Helps, hurts or no effect? |  |
 | 48 | How Credit History Works | **What Next?:** Build a first credit history from nothing |  |
 | 49 | What Is a Credit Report? | **Quick Call:** On the report, or not? |  |
 | 50 | How to Read a Credit Report | **Spot It:** Find the errors on a credit report |  |
@@ -142,7 +153,7 @@ The four big games are Survive the Month (lesson 20), Credit Climb (47), Don't P
 | 74 | What Is Diversification? | **Dial It In:** Spread $1,000 out, then one company fails | **Spot It:** Find the portfolio that only looks spread out |
 | 75 | Understanding Investment Risk | **Quick Call:** Which kind of risk is this? |  |
 | 76 | Risk vs. Potential Return | **Put in Order:** Rank choices from lowest to highest risk |  |
-| 77 | What Is Market Volatility? | **Big game:** Don't Panic: hold, sell or add through 20 made-up years |  |
+| 77 | What Is Market Volatility? | **Dial It In:** Change how long you stay invested and see how far results swing |  |
 | 78 | Bull Markets vs. Bear Markets | **Quick Call:** Bull or bear? |  |
 | 79 | Understanding Long-Term Investing | **Dial It In:** Compare steady monthly investing with waiting | **Quick Call:** Long-term habit or gamble? |
 | 80 | Build a Hypothetical Portfolio Challenge | **What Next?:** Build Riley's pretend portfolio and live through a bad year |  |

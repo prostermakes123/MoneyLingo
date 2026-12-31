@@ -53,7 +53,7 @@ export function Lines({ rows }: { rows: [name: string, value: string][] }) {
 }
 
 /**
- * A simulation stop, which comes before a checkpoint: the goals, the game, then how it went.
+ * A simulation stop, which comes before a checkpoint or unit challenge: the goals, the game, then how it went.
  * Meeting every goal passes it. A reload starts the game again.
  */
 export function Simulation<Game extends { over: boolean }>({
@@ -72,7 +72,7 @@ export function Simulation<Game extends { over: boolean }>({
   intro: string;
   /** When the goals have to be met. */
   by: string;
-  span: "week" | "month";
+  span: "week" | "month" | "battle";
   fresh: () => Game;
   goals: (game: Game) => Goal[];
   report: (game: Game) => ReactNode;
@@ -117,7 +117,7 @@ export function Simulation<Game extends { over: boolean }>({
         <div className="card mt-6 max-w-3xl p-5 sm:p-8">
           <div className="flex items-center gap-5">
             <Penny className="size-20 shrink-0" />
-            <p className="text-lg">{intro} Use what you learned in the last five lessons.</p>
+            <p className="text-lg">{intro} Use what you learned in the lessons before this.</p>
           </div>
           <h2 className="mt-6 text-lg">To pass, by {by}</h2>
           <ul className="mt-2 list-disc space-y-2 pl-5">
@@ -133,7 +133,7 @@ export function Simulation<Game extends { over: boolean }>({
           <div className="flex items-center gap-5">
             <Penny mood={passed(game) ? "happy" : "thinking"} className="size-20 shrink-0" />
             <h2 ref={heading} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
-              {passed(game) ? `You ran the whole ${span}` : "Not quite there yet"}
+              {passed(game) ? (span === "battle" ? "You won the battle" : `You ran the whole ${span}`) : "Not quite there yet"}
             </h2>
           </div>
           <div className="mt-6"><Goals goals={goals(game)} review /></div>

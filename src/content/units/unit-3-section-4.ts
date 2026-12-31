@@ -2,6 +2,7 @@ import type { Section } from "../schema";
 
 export const section4: Section = {
   title: "Big loans and staying safe",
+  simulation: "Debt Monsters",
   lessons: [
     {
       slug: "student-loans-explained",
