@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
+import { MissingMoney } from "@/components/simulators/case";
 import { DebtMonsters } from "@/components/simulators/debt-monsters";
 import { PaydaySimulation } from "@/components/simulators/payday";
 import { WeekSimulation } from "@/components/simulators/week";
@@ -9,6 +10,7 @@ import { path, stopContent, stops } from "@/content";
 const simulations: Record<string, typeof WeekSimulation> = {
   "money-basics-simulation-1": WeekSimulation,
   "money-basics-simulation-2": PaydaySimulation,
+  "saving-banking-simulation-2": MissingMoney,
   "credit-debt-simulation-4": DebtMonsters,
 };
 

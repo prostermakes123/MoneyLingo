@@ -19,12 +19,15 @@ test("six units of 20 lessons, in the curriculum's order", () => {
   expect(lessons[119]).toMatchObject({ title: "Your Financial Future Capstone", number: 120 });
 });
 
-test("the path adds three checkpoints per unit and three simulations so far, with unique slugs", () => {
-  expect(stops).toHaveLength(141);
-  expect(new Set(stops.map((s) => s.slug)).size).toBe(141);
+test("the path adds three checkpoints per unit and four simulations so far, with unique slugs", () => {
+  expect(stops).toHaveLength(142);
+  expect(new Set(stops.map((s) => s.slug)).size).toBe(142);
   expect(stops[5]).toMatchObject({ title: "First week on your own", simulation: true });
   expect(stops[6].title).toBe("Checkpoint 1");
   expect(stops[12]).toMatchObject({ title: "Payday", simulation: true });
+  const theft = stops.findIndex((stop) => stop.title === "The Missing $83");
+  expect(stops[theft - 1].number).toBe(30);
+  expect(stops[theft + 1].slug).toBe("saving-banking-checkpoint-2");
   const debt = stops.findIndex((stop) => stop.title === "Debt Monsters");
   expect(stops[debt - 1].number).toBe(59);
   expect(stops[debt + 1].number).toBe(60);

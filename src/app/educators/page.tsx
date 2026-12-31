@@ -22,8 +22,8 @@ export default function EducatorsPage() {
         <p className="mt-4">
           A unit has 20 lessons in four sections. The first three sections end in a checkpoint covering the last five
           lessons. The fourth ends in a practical challenge, such as building a monthly budget. In Unit 1, students also
-          play a short simulation before each of the first two checkpoints to use what they learned. Unit 3 has a debt payoff
-          battle before its challenge. Students can retry
+          play a short simulation before each of the first two checkpoints to use what they learned. Unit 2 has a detective
+          case about a bank statement, and Unit 3 has a debt payoff battle before its challenge. Students can retry
           anything and see why each answer is right or wrong.
         </p>
         <p className="mt-6">

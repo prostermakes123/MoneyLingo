@@ -178,6 +178,15 @@
     background: var(--color-coral-wash);
   }
 
+  /* The board of clues in The Missing $83. */
+  .cork {
+    border: 10px solid #a9764a;
+    background:
+      radial-gradient(#b98552 1.2px, transparent 1.6px) 0 0 / 11px 13px,
+      radial-gradient(#eccb9c 1px, transparent 1.5px) 5px 6px / 13px 11px,
+      #d9ab74;
+  }
+
   .hit {
     animation: hit 300ms ease-out;
   }

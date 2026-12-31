@@ -2,6 +2,7 @@ import type { Section } from "../schema";
 
 export const section2: Section = {
   title: "Cards, ATMs and statements",
+  simulation: "The Missing $83",
   lessons: [
     {
       slug: "what-is-a-debit-card",

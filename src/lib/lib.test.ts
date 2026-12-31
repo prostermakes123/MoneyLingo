@@ -98,5 +98,5 @@ test("badges are earned by finishing the stops they need", () => {
   expect(earned(1)).toEqual(["First Lesson"]);
   expect(earned(24)).toEqual(["First Lesson"]);
   expect(earned(25)).toEqual(["First Lesson", "Budget Builder"]);
-  expect(earned(141)).toHaveLength(7);
+  expect(earned(142)).toHaveLength(7);
 });

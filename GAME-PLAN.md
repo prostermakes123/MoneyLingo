@@ -1,6 +1,6 @@
 # Game plan: one or two games in every lesson
 
-Status: the games for Lessons 1 to 10, the first two big games on the path, Debt Monsters, Survive the Month and Your town are built.
+Status: the games for Lessons 1 to 10, the first two big games on the path, The Missing $83, Debt Monsters, Survive the Month and Your town are built.
 
 ## Big games on the path
 
@@ -13,7 +13,7 @@ About one every ten lessons: one halfway through a unit and one just before its 
 | 1 | 5 | **First week on your own** (built) | Life sim | Make $120 last seven days |
 | 1 | 10 | **Payday** (built) | Life sim | Earn uneven pay, check the slip and live on your jars |
 | 1 | 20 | **Survive the Month** (built, on the Play page) | Life sim | Get through a month of bills and surprises. Still to be added to Lesson 20 |
-| 2 | 30 | **The Missing $83** | Detective case | Search a statement, receipts and texts, connect the clues and name who took the money |
+| 2 | 30 | **The Missing $83** (built) | Detective case | Search a statement, receipts and texts, connect the clues and name who took the money |
 | 2 | 39 | **Time Machine** | Cause-and-effect puzzle | Jump between ages 16 and 66, change one habit and watch the future change |
 | 3 | 50 | **Credit Climb** | Climbing game | Pick a route up a wall where each hold is a credit choice. Bad holds cost height |
 | 3 | 59 | **Debt Monsters** (built) | Turn-based battle | Each debt is a monster that grows by its interest rate. Choose who to hit with each payment |
