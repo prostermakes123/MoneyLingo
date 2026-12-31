@@ -9,8 +9,8 @@ import { unit6 } from "./units/unit-6";
 /** Order here, and inside each unit, is the order students see. */
 export const units = [unit1, unit2, unit3, unit4, unit5, unit6];
 
-/** A lesson or checkpoint on the path, without its text so pages stay light. */
-export type Stop = { slug: string; title: string; ready: boolean; number: number | null };
+/** A lesson, simulation or checkpoint on the path, without its text so pages stay light. Only lessons have a number. */
+export type Stop = { slug: string; title: string; ready: boolean; number: number | null; simulation?: boolean };
 
 let count = 0;
 
@@ -27,6 +27,9 @@ export const path = units.map(({ slug, title, summary, color, icon, sections }) 
       ready: !!lesson.content,
       number: ++count,
     }));
+    if (section.simulation) {
+      stops.push({ slug: `${slug}-simulation-${i + 1}`, title: section.simulation, ready: true, number: null, simulation: true });
+    }
     // The fourth section ends in the unit challenge, which is its last lesson.
     if (i < 3) {
       stops.push({

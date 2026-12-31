@@ -21,7 +21,8 @@ export default function EducatorsPage() {
         <h2 className="text-2xl">How a unit is built</h2>
         <p className="mt-4">
           A unit has 20 lessons in four sections. The first three sections end in a checkpoint covering the last five
-          lessons. The fourth ends in a practical challenge, such as building a monthly budget. Students can retry
+          lessons. The fourth ends in a practical challenge, such as building a monthly budget. In Unit 1, students also
+          play a short simulation before each of the first two checkpoints to use what they learned. Students can retry
           anything and see why each answer is right or wrong.
         </p>
         <p className="mt-6">

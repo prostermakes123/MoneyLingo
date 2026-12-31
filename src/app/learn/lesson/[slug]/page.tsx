@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
+import { PaydaySimulation } from "@/components/simulators/payday";
+import { WeekSimulation } from "@/components/simulators/week";
 import { path, stopContent, stops } from "@/content";
+
+const simulations: Record<string, typeof WeekSimulation> = {
+  "money-basics-simulation-1": WeekSimulation,
+  "money-basics-simulation-2": PaydaySimulation,
+};
 
 // Lessons that aren't written yet have no page.
 export const dynamicParams = false;
@@ -16,6 +23,10 @@ export async function generateMetadata({ params }: PageProps<"/learn/lesson/[slu
 export default async function LessonPage({ params }: PageProps<"/learn/lesson/[slug]">) {
   const { slug } = await params;
   const stop = stops.find((s) => s.slug === slug);
+  if (stop?.simulation) {
+    const Simulation = simulations[slug];
+    return <Simulation key={slug} stop={stop} path={path} />;
+  }
   const found = stopContent(slug);
   if (!stop || !found) notFound();
   return <LessonPlayer key={slug} stop={stop} path={path} {...found} />;

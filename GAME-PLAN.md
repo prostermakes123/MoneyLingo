@@ -1,6 +1,19 @@
 # Game plan: one or two games in every lesson
 
-Status: a proposal. Survive the Month and the games for Lessons 1 to 10 are built.
+Status: the games for Lessons 1 to 10, the first two simulation stops, Survive the Month and Your town are built.
+
+## Simulation stops
+
+Each group of five lessons leads to a simulation, where students use those lessons together instead of answering questions. It's a stop on the path, just before the checkpoint quiz, and it has to be passed to move on. Every goal comes from one of the lessons, and a missed goal links back to it.
+
+| Unit 1 stop | What you do | Lessons |
+|---|---|---|
+| **First week on your own** (built) | Make $120 last seven days: cover needs, handle a surprise, have fun and save | 1 to 5 |
+| **Payday** (built) | Pay changes every week. Pick extra work, check the pay slip, split it into jars and live on them | 6 to 10 |
+| **Make it last** | Track spending around fixed bills, find the better buy and choose what to give up | 11 to 15 |
+| **The full month** | Everything together, inside Lesson 20 | 16 to 20 |
+
+**Later:** Your town, on the Play page, is an open-ended version. It could become one town that grows with every unit.
 
 ## New lesson shape
 

@@ -254,6 +254,8 @@ export const lessonSchema = z.object({
 export const sectionSchema = z.object({
   title: text,
   lessons: z.array(lessonSchema).length(5),
+  // The title of a playable simulation of the section's lessons, which comes before the checkpoint.
+  simulation: text.optional(),
   // Sections 1-3 end in a checkpoint. Section 4 ends in the unit challenge.
   checkpoint: z.array(questionSchema).min(5).optional(),
 });

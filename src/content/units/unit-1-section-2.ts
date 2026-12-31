@@ -574,6 +574,7 @@ export const section2: Section = {
       },
     },
   ],
+  simulation: "Payday",
   checkpoint: [
     {
       id: "u1c2-1",

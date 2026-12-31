@@ -12,7 +12,7 @@ export default function SimulationsPage() {
   return (
     <div className="wrap max-w-3xl py-12 sm:py-16">
       <h1 className="text-4xl sm:text-5xl">Try it with pretend money</h1>
-      <p className="mt-5 text-lg">Play the game, move the sliders, make mistakes and see what happens. Nothing here is saved.</p>
+      <p className="mt-5 text-lg">Play the games, move the sliders, make mistakes and see what happens. Your town is saved in this browser. Nothing else here is.</p>
       <ul className="mt-8 grid gap-4">
         {simulators.map((simulator) => (
           <li key={simulator.slug}>

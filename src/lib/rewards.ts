@@ -1,7 +1,7 @@
 import type { PathUnit, Stop } from "@/content";
 import { type Progress, stopsIn } from "./progress";
 
-/** 10 for a lesson, 20 for a checkpoint, and 5 more for a perfect first try. */
+/** 10 for a lesson, 20 for a simulation or checkpoint, and 5 more for a perfect first try. */
 export const stopXp = (stop: Stop, score: number) => (stop.number === null ? 20 : 10) + (score === 100 ? 5 : 0);
 
 export const totalXp = (stops: Stop[], progress: Progress) =>

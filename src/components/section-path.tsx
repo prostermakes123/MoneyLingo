@@ -1,4 +1,4 @@
-import { Check, Clock, Flag, Lock, Trophy } from "lucide-react";
+import { Check, Clock, Flag, Gamepad2, Lock, Trophy } from "lucide-react";
 import Link from "next/link";
 import type { PathUnit, Stop } from "@/content";
 import type { StopState } from "@/lib/progress";
@@ -6,7 +6,7 @@ import type { StopState } from "@/lib/progress";
 const STEP = 104;
 const TOP = 72;
 const CENTER = 105;
-const xs = [70, 122, 150, 118, 66, 100];
+const xs = [70, 122, 150, 118, 66, 100, 138];
 
 const darker = (color: string) => `color-mix(in srgb, ${color} 70%, #142a43)`;
 
@@ -67,6 +67,8 @@ export function SectionPath({
                   <Clock className="size-6" />
                 ) : challenge ? (
                   <Trophy className="size-7" />
+                ) : stop.simulation ? (
+                  <Gamepad2 className="size-7" />
                 ) : (
                   (stop.number ?? <Flag className="size-7" />)
                 )}

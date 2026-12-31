@@ -6,9 +6,11 @@ import { CollegeSimulator } from "@/components/simulators/college";
 import { CompoundSimulator } from "@/components/simulators/compound";
 import { MonthGame } from "@/components/simulators/month";
 import { PortfolioSimulator } from "@/components/simulators/portfolio";
+import { TownGame } from "@/components/simulators/town";
 import { simulators } from "@/content/simulators";
 
 const views = {
+  town: TownGame,
   "survive-the-month": MonthGame,
   budget: BudgetSimulator,
   "compound-interest": CompoundSimulator,

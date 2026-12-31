@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Activity as Keep, type ReactNode, useEffect, useRef, useState } from "react";
 import { AllocateActivity, ScenarioActivity, SortActivity } from "@/components/activity";
 import { CartGame } from "@/components/cart-game";
-import { Coin } from "@/components/coin";
 import { DialGame } from "@/components/dial-game";
 import { FlowGame } from "@/components/flow-game";
 import { MonthsGame } from "@/components/months-game";
@@ -15,15 +14,12 @@ import { ProgressBar } from "@/components/progress-bar";
 import { QuestionCard } from "@/components/question-card";
 import { QuickCall } from "@/components/quick-call";
 import { SpotGame } from "@/components/spot-game";
-import { Stats } from "@/components/stats";
+import { finishStop, type Reward, RewardPanel, StopLocked } from "@/components/stop-reward";
 import { TradeGame } from "@/components/trade-game";
 import type { PathUnit, Stop } from "@/content";
 import type { Activity, LessonContent, Question } from "@/content/schema";
-import { nextStop, saveScore, saveToday, stopsIn, stopState, useProgress } from "@/lib/progress";
+import { nextStop, saveToday, stopsIn, stopState, useProgress } from "@/lib/progress";
 import { answer, PASS_PERCENT, percent, type Quiz, startQuiz } from "@/lib/quiz";
-import { allDone, getBadges, stopXp } from "@/lib/rewards";
-
-type Badge = ReturnType<typeof getBadges>[number];
 
 /** Each step replaces the last, so keyboard and screen reader focus moves to the new heading. */
 function StepHeading({ focus = true, children }: { focus?: boolean; children: ReactNode }) {
@@ -83,7 +79,7 @@ export function LessonPlayer({
   const [step, setStep] = useState(0);
   const [furthest, setFurthest] = useState(0);
   const [quiz, setQuiz] = useState(() => startQuiz(questions));
-  const [reward, setReward] = useState<{ saved: boolean; xp: number; mastered: boolean; badges: Badge[] } | null>(null);
+  const [reward, setReward] = useState<Reward | null>(null);
 
   if (!progress) return <p className="wrap min-h-dvh py-20 text-center text-muted">Loading…</p>;
 
@@ -91,14 +87,7 @@ export function LessonPlayer({
   const next = nextStop(stops, progress);
 
   if (stopState(stop, stops, progress) === "locked") {
-    return (
-      <div className="wrap flex flex-col items-center py-20 text-center">
-        <Penny mood="thinking" className="size-28" />
-        <h1 className="mt-6 text-3xl">{stop.title} is still locked</h1>
-        <p className="mt-3 text-lg text-muted">Finish “{next?.title}” first, then carry on down the path.</p>
-        <Link href="/learn" className="btn btn-primary mt-8">Go to your path</Link>
-      </div>
-    );
+    return <StopLocked stop={stop} next={next} />;
   }
 
   const steps = content ? ["learn", ...(content.warmUp ? ["warm-up"] : []), "example", "activity"] : [];
@@ -116,16 +105,7 @@ export function LessonPlayer({
     saveToday(); // A failed checkpoint is still a day of learning.
     const score = percent(result);
     if (!content && score < PASS_PERCENT) return;
-    const before = progress[stop.slug];
-    const after = { ...progress, [stop.slug]: Math.max(score, before ?? 0) };
-    const unit = path.find((u) => stopsIn(u).some((s) => s.slug === stop.slug));
-    const isNew = (needs: Stop[]) => !allDone(needs, progress) && allDone(needs, after);
-    setReward({
-      saved: saveScore(stop.slug, score),
-      xp: stopXp(stop, after[stop.slug]) - (before === undefined ? 0 : stopXp(stop, before)),
-      mastered: !!unit && isNew(stopsIn(unit)),
-      badges: getBadges(path).filter((badge) => isNew(badge.needs)),
-    });
+    setReward(finishStop(stop, path, progress, score));
   };
 
   const restart = () => {
@@ -255,29 +235,7 @@ export function LessonPlayer({
                 replay a lesson first.
               </p>
             )}
-            {reward && (
-              <div className="feedback mt-6 flex flex-col items-center gap-5">
-                {reward.xp > 0 && (
-                  <p className="text-2xl font-extrabold text-green-ink">
-                    +{reward.xp} XP
-                    {percent(quiz) === 100 && <span className="block text-base font-semibold">Perfect first try</span>}
-                  </p>
-                )}
-                {reward.badges.map((badge) => (
-                  <p key={badge.name} className="flex items-center gap-4 text-left text-lg font-bold text-navy">
-                    <Coin color={badge.color} icon={badge.icon} />
-                    New badge: {badge.name}
-                  </p>
-                ))}
-                <Stats stops={stops} progress={progress} />
-              </div>
-            )}
-            {reward?.saved === false && (
-              <p role="alert" className="mt-4 rounded-xl bg-coral-wash p-4 font-medium text-coral-ink">
-                Your browser isn&apos;t letting us save progress, so it will be lost when you close or reload this page.
-                Private browsing can cause this.
-              </p>
-            )}
+            {reward && <RewardPanel reward={reward} stops={stops} progress={progress} />}
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               {passed ? (
                 <>

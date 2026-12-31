@@ -29,7 +29,7 @@ test("only the next stop unlocks, and unwritten ones say so", () => {
   expect(stopState(stops[0], stops, {})).toBe("current");
   expect(stopState(stops[1], stops, {})).toBe("locked");
   const five = Object.fromEntries(stops.slice(0, 5).map((s) => [s.slug, 100]));
-  expect(nextStop(stops, five)?.title).toBe("Checkpoint 1");
+  expect(nextStop(stops, five)?.title).toBe("First week on your own");
   expect(stopState(stops[0], stops, five)).toBe("done");
   expect(stopState({ ...stops[5], ready: false }, stops, five)).toBe("soon");
   expect(nextStop(stops, Object.fromEntries(stops.map((s) => [s.slug, 0])))).toBeUndefined();
@@ -94,7 +94,7 @@ test("badges are earned by finishing the stops they need", () => {
   expect(badges).toHaveLength(7);
   expect(earned(0)).toEqual([]);
   expect(earned(1)).toEqual(["First Lesson"]);
-  expect(earned(22)).toEqual(["First Lesson"]);
-  expect(earned(23)).toEqual(["First Lesson", "Budget Builder"]);
-  expect(earned(138)).toHaveLength(7);
+  expect(earned(24)).toEqual(["First Lesson"]);
+  expect(earned(25)).toEqual(["First Lesson", "Budget Builder"]);
+  expect(earned(140)).toHaveLength(7);
 });

@@ -507,6 +507,7 @@ export const section1: Section = {
       },
     },
   ],
+  simulation: "First week on your own",
   checkpoint: [
     {
       id: "u1c1-1",

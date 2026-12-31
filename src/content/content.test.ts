@@ -19,16 +19,18 @@ test("six units of 20 lessons, in the curriculum's order", () => {
   expect(lessons[119]).toMatchObject({ title: "Your Financial Future Capstone", number: 120 });
 });
 
-test("the path adds three checkpoints per unit, with unique slugs", () => {
-  expect(stops).toHaveLength(138);
-  expect(new Set(stops.map((s) => s.slug)).size).toBe(138);
-  expect(stops[5].title).toBe("Checkpoint 1");
+test("the path adds three checkpoints per unit and two simulations so far, with unique slugs", () => {
+  expect(stops).toHaveLength(140);
+  expect(new Set(stops.map((s) => s.slug)).size).toBe(140);
+  expect(stops[5]).toMatchObject({ title: "First week on your own", simulation: true });
+  expect(stops[6].title).toBe("Checkpoint 1");
+  expect(stops[12]).toMatchObject({ title: "Payday", simulation: true });
 });
 
 test("every ready stop has content, and question ids are unique", () => {
   const ids = stops.flatMap((stop) => {
     const found = stopContent(stop.slug);
-    expect(!!found, stop.slug).toBe(stop.ready);
+    expect(!!found || !!stop.simulation, stop.slug).toBe(stop.ready);
     const link = found?.content?.simulator;
     if (link) expect(simulators.map((s) => s.slug)).toContain(link);
     return found?.questions.map((q) => q.id) ?? [];

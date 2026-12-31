@@ -1,4 +1,4 @@
-import { Flag } from "lucide-react";
+import { Flag, Gamepad2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Coin } from "@/components/coin";
@@ -53,7 +53,7 @@ export default function CurriculumPage() {
                   {section.stops.map((stop) => (
                     <li key={stop.slug} className={`flex gap-3 py-1.5 ${stop.number ? "" : "font-semibold text-navy"}`}>
                       <span className="flex w-8 shrink-0 items-center justify-end font-bold tabular-nums text-muted">
-                        {stop.number ?? <Flag aria-hidden className="size-5 text-navy" />}
+                        {stop.number ?? (stop.simulation ? <Gamepad2 aria-hidden className="size-5 text-navy" /> : <Flag aria-hidden className="size-5 text-navy" />)}
                       </span>
                       <span>{stop.title}</span>
                     </li>

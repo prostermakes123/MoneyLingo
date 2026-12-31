@@ -22,14 +22,14 @@ export function Profile({ stops }: { stops: Stop[] }) {
       </div>
       <h2 className="mt-12 text-2xl">Your data</h2>
       <p className="mt-3">
-        Your scores and the days you learned are saved only in this browser. We don&apos;t ask for your
+        Your scores, the days you learned and your town are saved only in this browser. We don&apos;t ask for your
         name or send your progress anywhere. On a shared computer, anyone using this browser can see it.
       </p>
       <button
         type="button"
         className="btn btn-quiet mt-6"
         onClick={() => {
-          if (!window.confirm("Erase all your progress, XP, badges and streak? This can't be undone.")) return;
+          if (!window.confirm("Erase all your progress, XP, badges, streak and your town? This can't be undone.")) return;
           resetProgress();
           setErased(true);
         }}

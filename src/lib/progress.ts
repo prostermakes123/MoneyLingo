@@ -1,12 +1,14 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { z } from "zod";
 import type { PathUnit, Stop } from "@/content";
+import { type Town, townSchema } from "./town";
 
 /** Finished stops by slug, each with its best first-try score out of 100. */
 export type Progress = Record<string, number>;
 
 const SCORES = "learning-progress";
 const DAYS = "learning-days";
+const TOWN = "town";
 const scoresSchema = z.record(z.string(), z.number().min(0).max(100));
 const daysSchema = z.array(z.string().regex(/^\d{4}-\d{2}-\d{2}$/));
 
@@ -68,6 +70,7 @@ export function saveToday() {
 export function resetProgress() {
   write(SCORES, {});
   write(DAYS, []);
+  write(TOWN, null);
 }
 
 /** Days in a row, ending today or yesterday, so a streak isn't lost before the day is over. */
@@ -102,6 +105,14 @@ const useStored = (key: string) =>
 export function useProgress(): Progress | null {
   const raw = useStored(SCORES);
   return useMemo(() => (raw === null ? null : parseProgress(raw)), [raw]);
+}
+
+export const saveTown = (town: Town) => write(TOWN, town);
+
+/** Undefined until the browser has loaded it, and null when there's no town yet. */
+export function useTown(): Town | null | undefined {
+  const raw = useStored(TOWN);
+  return useMemo(() => (raw === null ? undefined : parse(townSchema.nullable(), raw, null)), [raw]);
 }
 
 export const useStreak = () => streak(parseDays(useStored(DAYS) ?? ""));

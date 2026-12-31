@@ -1,5 +1,18 @@
 export const simulators = [
   {
+    slug: "town",
+    title: "Your town",
+    intro: "Get a job, rent a place, buy groceries and have a life, one day at a time.",
+    color: "#14B8A6",
+    icon: "compass",
+    assumptions: [
+      "Every price and paycheck here is made up. Rent costs far more in many places.",
+      "Your first month's rent is due on day 28, with no deposit. Most landlords want rent and a deposit before you move in.",
+      "Taxes are a flat 10% here. Real paychecks take out several different amounts.",
+      "When you run out of money, your cousin covers it for free. In real life you might pay late fees or interest, or lose your home.",
+    ],
+  },
+  {
     slug: "survive-the-month",
     title: "Survive the Month",
     intro: "A quick game: one paycheck, real-life surprises, and 30 days to get through.",
