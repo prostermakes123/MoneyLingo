@@ -42,10 +42,10 @@ export default function HomePage() {
       <section className="border-y-2 border-line bg-white">
         <div className="wrap grid gap-12 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
           <div>
-            <h2 className="text-3xl sm:text-4xl">One road, six districts</h2>
+            <h2 className="text-3xl sm:text-4xl">One road, {path.length} districts</h2>
             <p className="mt-4 text-lg text-muted">
-              You start with what money is and finish with a plan for life after graduation. There&apos;s a checkpoint
-              after every fifth lesson, and each unit ends in a challenge.
+              You start with your first paycheck and finish with a plan for life after graduation. Checkpoints and
+              challenges along the way show you what stuck.
             </p>
             <ol className="mt-10 space-y-3">
               {path.map((unit) => (

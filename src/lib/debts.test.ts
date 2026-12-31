@@ -34,11 +34,11 @@ test("the smallest debt first also works, but leaving the payday loan for last d
 });
 
 test("each mistake misses the goal of the lesson it comes from", () => {
-  expect(missed(fight({ ...good, minimums: false }))).toContain("minimum-payments-explained");
+  expect(missed(fight({ ...good, minimums: false }))).toContain("how-credit-card-debt-builds");
   expect(missed(fight({ ...good, picks: [0, 2] }))).toContain("understanding-apr");
   expect(missed(fight({ ...good, picks: [2, 2] }))).toContain("understanding-apr");
-  expect(missed(fight({ ...good, picks: [1, 0] }))).toContain("identity-theft-and-credit-fraud");
-  expect(missed(fight({ ...good, keep: 0 }))).toEqual(["the-borrowing-decision-challenge"]);
+  expect(missed(fight({ ...good, picks: [1, 0] }))).toContain("when-debt-gets-too-big");
+  expect(missed(fight({ ...good, keep: 0 }))).toEqual(["fast-cash-high-price"]);
 });
 
 test("paying shrinks a debt and its growth, and can be taken back", () => {

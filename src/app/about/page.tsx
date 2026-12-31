@@ -35,6 +35,10 @@ export default function AboutPage() {
             keeping them useful in any state. A qualified educator hasn&apos;t reviewed them yet. That needs to happen
             before schools rely on them.
           </p>
+          <p className="mt-4">
+            Provided by {brand.name} using materials adapted in part from the FDIC&apos;s Money Smart Curriculum. The FDIC
+            hasn&apos;t reviewed or endorsed this site.
+          </p>
         </section>
         <section>
           <h2 className="text-2xl">Education, not advice</h2>

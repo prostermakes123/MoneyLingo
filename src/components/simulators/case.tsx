@@ -242,7 +242,7 @@ function Play({ file, move, restart }: { file: Case; move: (next: Case) => void;
   );
 }
 
-/** The simulation stop before Checkpoint 2 of Unit 2. */
+/** The simulation stop in the banking unit. */
 export function MissingMoney({ stop, path }: { stop: Stop; path: PathUnit[] }) {
   return (
     <Simulation

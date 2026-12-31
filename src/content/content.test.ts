@@ -7,30 +7,50 @@ import { simulators } from "./simulators";
 
 const lessons = stops.filter((stop) => stop.number !== null);
 
-test("six units of 20 lessons, in the curriculum's order", () => {
-  expect(units).toHaveLength(6);
-  for (const unit of units) {
-    expect(() => unitSchema.parse(unit)).not.toThrow();
-    expect(unit.sections.flatMap((s) => s.lessons)).toHaveLength(20);
-  }
-  expect(lessons).toHaveLength(120);
-  expect(lessons[0]).toMatchObject({ title: "What Is Money?", number: 1 });
-  expect(lessons[59].title).toBe("The Borrowing Decision Challenge");
-  expect(lessons[119]).toMatchObject({ title: "Your Financial Future Capstone", number: 120 });
+test("the units come in the curriculum's order", () => {
+  for (const unit of units) expect(() => unitSchema.parse(unit)).not.toThrow();
+  expect(units.map((unit) => unit.sections.flatMap((s) => s.lessons).length)).toEqual([10, 8, 12, 7, 9, 7, 13, 6, 8, 10, 16, 6]);
+  expect(lessons[0]).toMatchObject({ title: "Where Money Comes From", number: 1 });
+  expect(lessons[9].title).toBe("Challenge: Your First Paycheck");
+  expect(lessons[111]).toMatchObject({ title: "Capstone: One Year in Pennywood", number: 112 });
 });
 
-test("the path adds three checkpoints per unit and four simulations so far, with unique slugs", () => {
-  expect(stops).toHaveLength(142);
-  expect(new Set(stops.map((s) => s.slug)).size).toBe(142);
-  expect(stops[5]).toMatchObject({ title: "First week on your own", simulation: true });
-  expect(stops[6].title).toBe("Checkpoint 1");
-  expect(stops[12]).toMatchObject({ title: "Payday", simulation: true });
-  const theft = stops.findIndex((stop) => stop.title === "The Missing $83");
-  expect(stops[theft - 1].number).toBe(30);
-  expect(stops[theft + 1].slug).toBe("saving-banking-checkpoint-2");
-  const debt = stops.findIndex((stop) => stop.title === "Debt Monsters");
-  expect(stops[debt - 1].number).toBe(59);
-  expect(stops[debt + 1].number).toBe(60);
+test("each simulation sits right after the lessons it uses, and slugs are unique", () => {
+  expect(new Set(stops.map((s) => s.slug)).size).toBe(stops.length);
+  const around = stops.flatMap((stop, i) => (stop.simulation ? [[stops[i - 1].title, stop.title, stops[i + 1].title]] : []));
+  expect(around).toEqual([
+    ["Is This Job Real?", "Payday", "Challenge: Your First Paycheck"],
+    ["Read It Like a Detective", "The Missing $83", "Checkpoint 1"],
+    ["Every Yes Is a No to Something", "First week on your own", "Checkpoint 1"],
+    ["When Your Money Earns Money", "The Tax Desk", "Checkpoint 2"],
+    ["Sharing Money With Someone", "Time Machine", "Challenge: Reach One Goal"],
+    ["When Debt Gets Too Big", "Debt Monsters", "Challenge: Borrow, Wait or Walk Away"],
+  ]);
+});
+
+test("stops that moved keep the slugs that saved progress is stored under", () => {
+  const slugs = stops.map((stop) => stop.slug);
+  for (const slug of [
+    "different-ways-people-earn-money",
+    "understanding-salary-vs-hourly-pay",
+    "comparing-job-benefits",
+    "what-is-a-w-4-form",
+    "understanding-your-pay-stub",
+    "what-is-payroll-tax",
+    "the-first-paycheck-challenge",
+    "money-basics-simulation-1",
+    "money-basics-simulation-2",
+    "saving-banking-simulation-2",
+    "tax-time-simulation-2",
+    "set-some-aside-simulation-2",
+    "credit-debt-simulation-4",
+    "needs-vs-wants",
+    "understanding-bank-statements",
+    "what-does-filing-taxes-mean",
+    "how-credit-cards-work",
+    "your-financial-future-capstone",
+  ])
+    expect(slugs).toContain(slug);
 });
 
 test("every ready stop has content, and question ids are unique", () => {
@@ -50,7 +70,7 @@ test("sample questions are valid", () => {
 
 const activities = lessons.flatMap((stop) => {
   const content = stopContent(stop.slug)?.content;
-  return content ? [content.activity, ...(content.warmUp ? [content.warmUp] : [])] : [];
+  return content ? [content.opening, content.warmUp, content.activity].filter((game) => !!game) : [];
 });
 
 test("a trading game can always be finished, whatever you trade first", () => {

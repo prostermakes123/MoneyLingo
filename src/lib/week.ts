@@ -268,14 +268,14 @@ export const weekGoals = (week: Week): Goal[] => {
     },
     {
       text: `Have ${dollars(SAVE_GOAL)} in savings on Sunday night`,
-      lesson: "what-is-money",
+      lesson: "short-term-vs-long-term-goals",
       missed: "Money holds its value, so what you set aside this week can be spent later. Put some away before it goes to something else.",
       state: over || week.savings < SAVE_GOAL ? goalState(week.savings >= SAVE_GOAL, over) : "open",
     },
     {
       text: "Earn some money you can spend anywhere in town",
-      lesson: "why-do-we-use-money",
-      missed: "Lemons only work if the other person wants lemons. Money works because everyone accepts it.",
+      lesson: "opportunity-cost-what-are-you-giving-up",
+      missed: "The hours you spent earning lemons were hours you could have been paid for. Lemons only work if the other person wants lemons, and money works everywhere.",
       state: goalState(week.earned > 0, over),
     },
   ];

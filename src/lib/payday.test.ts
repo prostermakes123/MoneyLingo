@@ -58,13 +58,13 @@ test("a planned month meets every goal", () => {
 });
 
 test("each mistake misses the goal of the lesson it comes from", () => {
-  expect(missed(live({ ...good, loan: true }))).toContain("understanding-income");
-  expect(missed(live({ ...good, offers: [0, 2] }))).toContain("different-ways-people-earn-money");
-  expect(missed(live({ ...good, ask: false }))).toContain("gross-income-vs-net-income");
+  expect(missed(live({ ...good, loan: true }))).toContain("different-ways-people-earn-money");
+  expect(missed(live({ ...good, offers: [0, 2] }))).toContain("understanding-salary-vs-hourly-pay");
+  expect(missed(live({ ...good, ask: false }))).toContain("understanding-your-pay-stub");
   // The theme park, with nothing in the Fun jar.
-  expect(missed(live({ ...good, events: [0, 0, 0, 0, 1] }))).toContain("what-is-a-budget");
+  expect(missed(live({ ...good, events: [0, 0, 0, 0, 1] }))).toContain("when-the-job-market-moves");
   const noSaving = good.jars.map((week) => [...week.slice(0, 3), ["savings", 0], ["food", Infinity]] as [JarId, number][]);
-  expect(missed(live({ ...good, jars: noSaving }))).toContain("the-50-30-20-budgeting-framework");
+  expect(missed(live({ ...good, jars: noSaving }))).toContain("understanding-your-pay-stub");
 });
 
 test("pay slips add up to the cent, and only the second one is short", () => {

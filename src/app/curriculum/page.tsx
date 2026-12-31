@@ -2,17 +2,19 @@ import { Flag, Gamepad2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Coin } from "@/components/coin";
-import { path } from "@/content";
+import { path, stops } from "@/content";
+
+const lessons = stops.filter((stop) => stop.number !== null).length;
 
 export const metadata: Metadata = {
   title: "Curriculum",
-  description: "All six units and 120 lessons, from what money is to a plan for life after high school.",
+  description: `All ${path.length} units and ${lessons} lessons, from your first job to a plan for life after high school.`,
 };
 
 export default function CurriculumPage() {
   return (
     <div className="wrap py-14 sm:py-20">
-      <h1 className="text-4xl sm:text-5xl">Six units, 120 lessons</h1>
+      <h1 className="text-4xl sm:text-5xl">{path.length} units, {lessons} lessons</h1>
       <p className="mt-4 max-w-2xl text-lg text-muted">
         Each lesson takes 3 to 5 minutes: a short idea, a real-life example, something to try and a quick
         quiz.

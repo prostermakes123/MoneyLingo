@@ -1,4 +1,4 @@
-/** The Unit 2 simulation after Lessons 21 to 30: "The Missing $83". Match charges to clues, then find the thief. */
+/** The simulation in the banking unit: "The Missing $83". Match charges to clues, then find the thief. */
 
 export const START = 240;
 export const EXPECTED = 287;

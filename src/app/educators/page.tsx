@@ -20,11 +20,10 @@ export default function EducatorsPage() {
       <section>
         <h2 className="text-2xl">How a unit is built</h2>
         <p className="mt-4">
-          A unit has 20 lessons in four sections. The first three sections end in a checkpoint covering the last five
-          lessons. The fourth ends in a practical challenge, such as building a monthly budget. In Unit 1, students also
-          play a short simulation before each of the first two checkpoints to use what they learned. Unit 2 has a detective
-          case about a bank statement, and Unit 3 has a debt payoff battle before its challenge. Students can retry
-          anything and see why each answer is right or wrong.
+          Each unit is split into sections of related lessons. Most sections end in a checkpoint, and each unit ends in a
+          practical challenge or a final checkpoint. Some units also have a longer simulation that puts the lessons to
+          use: a month of paychecks, a first week on your own, a detective case about a bank statement, a day at a
+          tax desk, a time machine for savings and a debt payoff battle. Students can retry anything and see why each answer is right or wrong.
         </p>
         <p className="mt-6">
           <Link href="/curriculum" className="btn btn-primary">Read the full curriculum</Link>

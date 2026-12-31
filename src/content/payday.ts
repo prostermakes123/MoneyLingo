@@ -1,4 +1,4 @@
-/** The Unit 1 simulation after Lessons 6 to 10: "Payday". One month with four paychecks. */
+/** The simulation in "Get Paid": "Payday". One month with four paychecks. */
 export const WAGE = 15;
 export const RENT = 300;
 export const LOAN = 60;

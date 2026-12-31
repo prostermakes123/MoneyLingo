@@ -173,7 +173,7 @@ export function answerEvent(before: Payday, choice: Choice): Payday {
 export const nextWeek = (month: Payday): Payday =>
   month.week === payWeeks.length - 1 ? { ...month, over: true } : begin(month, month.week + 1);
 
-/** One goal from each of Lessons 6 to 10. */
+/** Every goal comes from a lesson in "Get Paid". */
 export function paydayGoals(month: Payday): Goal[] {
   const { over, week, step } = month;
   const pastSlip = week > 1 || (week === 1 && step !== "slip");
@@ -182,31 +182,31 @@ export function paydayGoals(month: Payday): Goal[] {
   return [
     {
       text: "Get through the slow week without borrowing",
-      lesson: "understanding-income",
+      lesson: "different-ways-people-earn-money",
       missed: "Borrowed money isn't income. It came straight out of your next paycheck. Save from the busy weeks to cover the slow ones.",
       state: missed(month.borrowed, pastLoan),
     },
     {
       text: "Pick the extra work that leaves you the most, both times",
-      lesson: "different-ways-people-earn-money",
+      lesson: "understanding-salary-vs-hourly-pay",
       missed: "The biggest number isn't always the best pay. Take away costs like gas before you compare.",
       state: missed(month.poorPick, month.picks === 2),
     },
     {
       text: "Check your pay slips and get any mistake fixed",
-      lesson: "gross-income-vs-net-income",
+      lesson: "understanding-your-pay-stub",
       missed: `One slip left out ${MISSING_HOURS} hours you worked. Compare the hours with your own notes before you take the pay.`,
       state: missed(month.lostPay, pastSlip),
     },
     {
       text: "Keep to your plan, so no jar runs short",
-      lesson: "what-is-a-budget",
+      lesson: "when-the-job-market-moves",
       missed: "A jar was short when you needed it. Look at what's coming up, and fill those jars first.",
       state: missed(month.jarShort, over),
     },
     {
       text: `Save at least ${SAVE_SHARE * 100}% of your take-home pay, and still do something fun`,
-      lesson: "the-50-30-20-budgeting-framework",
+      lesson: "understanding-your-pay-stub",
       missed: `${SAVE_SHARE * 100}% of your take-home pay was ${dollars(month.takeHome * SAVE_SHARE)}. Set savings aside each payday, along with something for fun.`,
       state: goalState(over && month.didFun && month.jars.savings >= month.takeHome * SAVE_SHARE, over),
     },

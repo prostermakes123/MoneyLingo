@@ -29,7 +29,7 @@ test("only the next stop unlocks, and unwritten ones say so", () => {
   expect(stopState(stops[0], stops, {})).toBe("current");
   expect(stopState(stops[1], stops, {})).toBe("locked");
   const five = Object.fromEntries(stops.slice(0, 5).map((s) => [s.slug, 100]));
-  expect(nextStop(stops, five)?.title).toBe("First week on your own");
+  expect(nextStop(stops, five)).toBe(stops[5]);
   expect(stopState(stops[0], stops, five)).toBe("done");
   expect(stopState({ ...stops[5], ready: false }, stops, five)).toBe("soon");
   expect(nextStop(stops, Object.fromEntries(stops.map((s) => [s.slug, 0])))).toBeUndefined();
@@ -83,8 +83,8 @@ test("a streak counts back from today, or from yesterday if today isn't done yet
 
 test("XP rewards lessons, checkpoints and perfect first tries", () => {
   expect(totalXp(stops, {})).toBe(0);
-  expect(totalXp(stops, { "what-is-money": 75 })).toBe(10);
-  expect(totalXp(stops, { "what-is-money": 100, "money-basics-checkpoint-1": 80, "not-a-lesson": 100 })).toBe(35);
+  expect(totalXp(stops, { "needs-vs-wants": 75 })).toBe(10);
+  expect(totalXp(stops, { "needs-vs-wants": 100, "make-it-last-checkpoint-1": 80, "not-a-lesson": 100 })).toBe(35);
 });
 
 test("badges are earned by finishing the stops they need", () => {
@@ -93,10 +93,11 @@ test("badges are earned by finishing the stops they need", () => {
     const progress = Object.fromEntries(stops.slice(0, count).map((s) => [s.slug, 50]));
     return badges.filter((badge) => allDone(badge.needs, progress)).map((badge) => badge.name);
   };
-  expect(badges).toHaveLength(7);
+  expect(badges).toHaveLength(14);
   expect(earned(0)).toEqual([]);
   expect(earned(1)).toEqual(["First Lesson"]);
-  expect(earned(24)).toEqual(["First Lesson"]);
-  expect(earned(25)).toEqual(["First Lesson", "Budget Builder"]);
-  expect(earned(142)).toHaveLength(7);
+  const first = path[0].sections.flatMap((section) => section.stops).length;
+  expect(earned(first - 1)).toEqual(["First Lesson"]);
+  expect(earned(first)).toEqual(["First Lesson", "First Paycheck"]);
+  expect(earned(stops.length)).toHaveLength(14);
 });

@@ -1,4 +1,4 @@
-/** The Unit 1 simulation after Lessons 1 to 5: "First week on your own". */
+/** The simulation after the first lessons on money: "First week on your own". */
 export const START_CASH = 120;
 export const SAVE_GOAL = 40;
 /** Days run from Monday as 1 to Sunday as 7. */

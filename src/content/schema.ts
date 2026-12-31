@@ -232,6 +232,8 @@ export const lessonContentSchema = z.object({
   // Lessons take 3 to 5 minutes. Unit challenges can run longer.
   minutes: z.number().int().min(3).max(10),
   objectives: z.array(text).min(1),
+  // An optional situation to react to before anything is explained.
+  opening: activitySchema.optional(),
   explanation: z.array(text).min(1),
   vocabulary: z.array(z.object({ term: text, meaning: text })).min(1),
   // An optional first game, played before the example.
@@ -253,11 +255,13 @@ export const lessonSchema = z.object({
 
 export const sectionSchema = z.object({
   title: text,
-  lessons: z.array(lessonSchema).length(5),
-  // The title of a playable simulation of the section's lessons, which comes before the checkpoint or unit challenge.
-  simulation: text.optional(),
-  // Sections 1-3 end in a checkpoint. Section 4 ends in the unit challenge.
+  lessons: z.array(lessonSchema).min(1),
+  // A playable simulation of the section's lessons, which comes before the checkpoint or unit challenge.
+  simulation: z.object({ slug, title: text }).optional(),
+  // A section without a checkpoint ends in the unit challenge.
   checkpoint: z.array(questionSchema).min(5).optional(),
+  // For a checkpoint that has moved, so scores saved under its old slug still count.
+  checkpointSlug: slug.optional(),
 });
 
 export const unitSchema = z.object({
@@ -265,8 +269,8 @@ export const unitSchema = z.object({
   title: text,
   summary: text,
   color: z.string().regex(/^#[0-9A-F]{6}$/),
-  icon: z.enum(["wallet", "landmark", "credit-card", "trending-up", "receipt", "compass"]),
-  sections: z.array(sectionSchema).length(4),
+  icon: z.enum(["wallet", "landmark", "credit-card", "trending-up", "receipt", "compass", "briefcase", "piggy-bank", "globe", "graduation-cap", "house", "shield"]),
+  sections: z.array(sectionSchema).min(1),
 });
 
 export type Question = z.infer<typeof questionSchema>;

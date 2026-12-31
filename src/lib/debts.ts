@@ -139,7 +139,7 @@ export function battleGoals(battle: Battle): Goal[] {
     },
     {
       text: "Pay every minimum, so no monster hits you with a late fee",
-      lesson: "minimum-payments-explained",
+      lesson: "how-credit-card-debt-builds",
       missed: "A minimum payment was missed. Cover all the minimums first, then choose where the extra goes.",
       state: missed(battle.late, over),
     },
@@ -151,13 +151,13 @@ export function battleGoals(battle: Battle): Goal[] {
     },
     {
       text: "Don't fall for a scam",
-      lesson: "identity-theft-and-credit-fraud",
+      lesson: "when-debt-gets-too-big",
       missed: "Nobody can erase your debt for a fee. Rushing you, asking for money first and wanting your Social Security number are warning signs.",
       state: missed(battle.scammed, answered(SCAM_MONTH)),
     },
     {
       text: "Keep enough cash that no surprise goes on the credit card",
-      lesson: "the-borrowing-decision-challenge",
+      lesson: "fast-cash-high-price",
       missed: "A surprise cost more than the cash you'd kept. Hold a little back each month, even while you're paying off debt.",
       state: missed(battle.onCard, over),
     },

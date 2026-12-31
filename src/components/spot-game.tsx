@@ -49,7 +49,7 @@ export function SpotGame({ activity, ...end }: GameProps & { activity: Extract<A
               className="choice min-h-12 w-full justify-between gap-4 py-2 text-left"
             >
               {text}
-              {value && <span className="font-bold tabular-nums text-navy">{value}</span>}
+              {value && <span className="wrap-anywhere text-right font-bold tabular-nums text-navy">{value}</span>}
             </button>
           </li>
         ))}

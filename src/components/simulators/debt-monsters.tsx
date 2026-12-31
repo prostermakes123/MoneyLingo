@@ -173,7 +173,7 @@ function Play({ battle, move, restart }: { battle: Battle; move: (next: Battle) 
   );
 }
 
-/** The simulation stop before the Unit 3 challenge. */
+/** The simulation stop before the credit unit's challenge. */
 export function DebtMonsters({ stop, path }: { stop: Stop; path: PathUnit[] }) {
   return (
     <Simulation

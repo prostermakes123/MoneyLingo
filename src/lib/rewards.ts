@@ -10,11 +10,18 @@ export const totalXp = (stops: Stop[], progress: Progress) =>
 export const allDone = (stops: Stop[], progress: Progress) => stops.every((stop) => stop.slug in progress);
 
 const unitBadges: Record<string, string> = {
-  "money-basics": "Budget Builder",
-  "saving-banking": "Savings Starter",
-  "credit-debt": "Credit Expert",
-  investing: "Investing Explorer",
-  "taxes-insurance": "Tax Smart",
+  "get-paid": "First Paycheck",
+  "bank-it": "Statement Detective",
+  "make-it-last": "Budget Builder",
+  "tax-time": "Tax Smart",
+  "set-some-aside": "Savings Starter",
+  "the-economy-around-you": "Economy Watcher",
+  "borrow-smart": "Credit Expert",
+  "after-graduation": "Path Planner",
+  "your-own-place": "Key Holder",
+  "protect-it": "Well Covered",
+  "grow-it": "Investing Explorer",
+  "build-your-own": "Own Boss",
 };
 
 /** Every badge is earned by finishing a set of stops. */
@@ -27,6 +34,6 @@ export function getBadges(path: PathUnit[]) {
         ? [{ name: unitBadges[unit.slug], how: `Finish ${unit.title}`, color: unit.color, icon: unit.icon, needs: stopsIn(unit) }]
         : [],
     ),
-    { name: "Financially Fluent", how: "Finish all six units", color: "#FFC233", icon: "graduation-cap" as const, needs: stops },
+    { name: "Financially Fluent", how: "Finish every unit", color: "#FFC233", icon: "graduation-cap" as const, needs: stops },
   ];
 }

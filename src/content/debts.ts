@@ -1,4 +1,4 @@
-/** The Unit 3 simulation before the unit challenge: "Debt Monsters". A battle against four debts, one month a turn. */
+/** The simulation before the credit unit's challenge: "Debt Monsters". A battle against four debts, one month a turn. */
 
 export const PAY = 400;
 export const MONTHS = 7;
@@ -17,7 +17,7 @@ type Debt = {
 };
 
 export const debts: Record<DebtId, Debt> = {
-  // $15 for every $100, every two weeks, as in Lesson 55.
+  // $15 for every $100, every two weeks, as in "Good Debt vs. Bad Debt".
   payday: { name: "Payday Piranha", kind: "Payday loan", owed: 300, rate: 30, apr: "About 390% APR", minimum: 90 },
   card: { name: "Swipezilla", kind: "Credit card", owed: 900, rate: 2.5, apr: "30% APR", minimum: 35 },
   car: { name: "Loanster Truck", kind: "Car loan", owed: 1000, rate: 0.5, apr: "6% APR", minimum: 60 },

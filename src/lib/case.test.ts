@@ -72,7 +72,7 @@ test("each mistake misses the goal of the lesson it comes from", () => {
   expect(missed(solve({ ...good, accused: "dana" }))).toEqual(["what-is-a-bank-routing-number"]);
   expect(missed(solve({ ...good, proof: (id) => (id === "kai" ? "pizza" : suspects[id].clues[0]) }))).toEqual(["what-is-a-bank-routing-number"]);
   expect(missed(solve({ ...good, hold: 0 }))).toEqual(["how-debit-card-transactions-work"]);
-  expect(missed(solve({ ...good, act: 0 }))).toEqual(["what-is-a-debit-card"]);
+  expect(missed(solve({ ...good, act: 0 }))).toEqual(["how-debit-card-transactions-work"]);
 });
 
 test("a step can't be finished early", () => {

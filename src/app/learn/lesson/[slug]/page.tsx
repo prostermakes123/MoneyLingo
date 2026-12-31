@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
 import { MissingMoney } from "@/components/simulators/case";
 import { DebtMonsters } from "@/components/simulators/debt-monsters";
+import { TaxDesk } from "@/components/simulators/desk";
 import { PaydaySimulation } from "@/components/simulators/payday";
+import { TimeMachine } from "@/components/simulators/time-machine";
 import { WeekSimulation } from "@/components/simulators/week";
 import { path, stopContent, stops } from "@/content";
 
@@ -11,6 +13,8 @@ const simulations: Record<string, typeof WeekSimulation> = {
   "money-basics-simulation-1": WeekSimulation,
   "money-basics-simulation-2": PaydaySimulation,
   "saving-banking-simulation-2": MissingMoney,
+  "tax-time-simulation-2": TaxDesk,
+  "set-some-aside-simulation-2": TimeMachine,
   "credit-debt-simulation-4": DebtMonsters,
 };
 

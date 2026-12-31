@@ -144,7 +144,7 @@ export function caseGoals(file: Case): Goal[] {
     },
     {
       text: "Give Ravi the right advice for tonight",
-      lesson: "what-is-a-debit-card",
+      lesson: "how-debit-card-transactions-work",
       missed: "Lock the card and tell the bank right away. The sooner you report it, the less you can lose.",
       state: state("act"),
     },

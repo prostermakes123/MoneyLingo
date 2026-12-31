@@ -35,13 +35,13 @@ function StepHeading({ focus = true, children }: { focus?: boolean; children: Re
 }
 
 /** One activity or game. Playing again changes the key, so everything inside starts fresh. */
-function ActivityStep({ activity, onContinue }: { activity: Activity; onContinue: () => void }) {
+function ActivityStep({ activity, focus, onContinue }: { activity: Activity; focus?: boolean; onContinue: () => void }) {
   const [round, setRound] = useState(0);
   const game = { onContinue, onReplay: () => setRound(round + 1) };
   return (
     <div key={round} className="card">
       <div className="p-5 pb-0 sm:p-8 sm:pb-0">
-        <StepHeading>{activity.prompt}</StepHeading>
+        <StepHeading focus={focus}>{activity.prompt}</StepHeading>
       </div>
       {activity.kind === "sort" && <SortActivity activity={activity} onContinue={onContinue} />}
       {activity.kind === "scenario" && <ScenarioActivity activity={activity} onContinue={onContinue} />}
@@ -63,7 +63,7 @@ function Step({ at, step, furthest, children }: { at: number; step: number; furt
   return at <= furthest && <Keep mode={at === step ? "visible" : "hidden"}>{children}</Keep>;
 }
 
-/** Lessons go learn, an optional warm-up game, example, activity, quiz. Checkpoints have no `content` and are only the quiz. */
+/** Lessons go an optional opening situation, learn, an optional warm-up game, example, activity, quiz. Checkpoints have no `content` and are only the quiz. */
 export function LessonPlayer({
   stop,
   path,
@@ -90,7 +90,7 @@ export function LessonPlayer({
     return <StopLocked stop={stop} next={next} />;
   }
 
-  const steps = content ? ["learn", ...(content.warmUp ? ["warm-up"] : []), "example", "activity"] : [];
+  const steps = content ? [...(content.opening ? ["opening"] : []), "learn", ...(content.warmUp ? ["warm-up"] : []), "example", "activity"] : [];
   const intro = steps.length;
   const answered = quiz.total - quiz.queue.length;
   const finished = quiz.queue.length === 0;
@@ -141,6 +141,12 @@ export function LessonPlayer({
       )}
 
       <div className="mt-3">
+        {content?.opening && (
+          <Step {...at("opening")}>
+            <ActivityStep activity={content.opening} focus={furthest > 0} onContinue={advance} />
+          </Step>
+        )}
+
         {content && (
           <Step {...at("learn")}>
             <div className="card p-5 sm:p-8">

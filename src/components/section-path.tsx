@@ -23,14 +23,15 @@ export function SectionPath({
   stateOf?: (stop: Stop) => StopState;
 }) {
   const { title, stops } = unit.sections[section];
+  const last = section === unit.sections.length - 1;
   const height = TOP + STEP * stops.length;
   // On a unit's page, the first section's road runs out from under the card above it.
   const lead = stateOf && section === 0 ? 40 : 0;
   const points = [
     [CENTER, section ? JOIN : 0],
-    ...stops.map((_, i) => [xs[i], TOP + i * STEP + STEP / 2]),
+    ...stops.map((_, i) => [xs[i % xs.length], TOP + i * STEP + STEP / 2]),
     // The road runs on into the next section, except at the end of the unit.
-    ...(section < 3 ? [[CENTER, height]] : []),
+    ...(!last ? [[CENTER, height]] : []),
   ];
   const road = points
     .map(([x, y], i) => {
@@ -40,7 +41,7 @@ export function SectionPath({
       return `C${px} ${mid} ${x} ${mid} ${x} ${y}`;
     })
     .join("")
-    .concat(stateOf && section < 3 ? `V${height + JOIN}` : "");
+    .concat(stateOf && !last ? `V${height + JOIN}` : "");
 
   return (
     <div className="relative mx-auto w-full max-w-sm" style={{ height }}>
@@ -60,7 +61,7 @@ export function SectionPath({
           const state = stateOf?.(stop);
           const closed = state === "locked" || state === "soon";
           const open = !!state && !closed;
-          const challenge = section === 3 && i === stops.length - 1;
+          const challenge = last && i === stops.length - 1 && stop.number !== null;
           const special = stop.number === null || challenge;
           const fill = closed ? "#dfe7e1" : special ? "#ffc233" : unit.color;
           const content = (
@@ -100,7 +101,7 @@ export function SectionPath({
             <li
               key={stop.slug}
               className="absolute right-0"
-              style={{ left: xs[i] - 32, top: TOP + i * STEP + STEP / 2 - 34 }}
+              style={{ left: xs[i % xs.length] - 32, top: TOP + i * STEP + STEP / 2 - 34 }}
             >
               {open ? (
                 <Link href={`/learn/lesson/${stop.slug}`} className={className}>

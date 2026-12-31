@@ -1,4 +1,4 @@
-/** The road through six districts, one landmark per unit. Decorative. */
+/** A road through town with six landmarks. Decorative. */
 export function TownScene({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" className={className} aria-hidden="true">
