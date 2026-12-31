@@ -432,6 +432,7 @@ export const section1: Section = {
       },
     },
   ],
+  simulation: { slug: "protect-it-simulation-1", title: "Storm Season" },
   checkpoint: [
     {
       id: "u5-challenge-7",

@@ -23,7 +23,8 @@ export default function EducatorsPage() {
           Each unit is split into sections of related lessons. Most sections end in a checkpoint, and each unit ends in a
           practical challenge or a final checkpoint. Some units also have a longer simulation that puts the lessons to
           use: a month of paychecks, a first week on your own, a detective case about a bank statement, a day at a
-          tax desk, a time machine for savings and a debt payoff battle. Students can retry anything and see why each answer is right or wrong.
+          tax desk, a time machine for savings, a debt payoff
+          battle and a stormy year of insurance claims. Students can retry anything and see why each answer is right or wrong.
         </p>
         <p className="mt-6">
           <Link href="/curriculum" className="btn btn-primary">Read the full curriculum</Link>

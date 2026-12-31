@@ -72,7 +72,7 @@ export function Simulation<Game extends { over: boolean }>({
   intro: string;
   /** When the goals have to be met. */
   by: string;
-  span: "week" | "month" | "battle" | "case" | "day" | "trip";
+  span: "week" | "month" | "battle" | "case" | "day" | "trip" | "year";
   fresh: () => Game;
   goals: (game: Game) => Goal[];
   report: (game: Game) => ReactNode;
@@ -133,7 +133,7 @@ export function Simulation<Game extends { over: boolean }>({
           <div className="flex items-center gap-5">
             <Penny mood={passed(game) ? "happy" : "thinking"} className="size-20 shrink-0" />
             <h2 ref={heading} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
-              {passed(game) ? ({ week: "You ran the whole week", month: "You ran the whole month", battle: "You won the battle", case: "Case closed", day: "You ran the whole day", trip: "You fixed the future" }[span]) : "Not quite there yet"}
+              {passed(game) ? ({ week: "You ran the whole week", month: "You ran the whole month", battle: "You won the battle", case: "Case closed", day: "You ran the whole day", trip: "You fixed the future", year: "You made it through the year" }[span]) : "Not quite there yet"}
             </h2>
           </div>
           <div className="mt-6"><Goals goals={goals(game)} review /></div>

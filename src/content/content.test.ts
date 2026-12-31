@@ -25,6 +25,7 @@ test("each simulation sits right after the lessons it uses, and slugs are unique
     ["When Your Money Earns Money", "The Tax Desk", "Checkpoint 2"],
     ["Sharing Money With Someone", "Time Machine", "Challenge: Reach One Goal"],
     ["When Debt Gets Too Big", "Debt Monsters", "Challenge: Borrow, Wait or Walk Away"],
+    ["Your Stuff, Your Landlord's Building", "Storm Season", "Checkpoint 1"],
   ]);
 });
 
@@ -44,6 +45,7 @@ test("stops that moved keep the slugs that saved progress is stored under", () =
     "tax-time-simulation-2",
     "set-some-aside-simulation-2",
     "credit-debt-simulation-4",
+    "protect-it-simulation-1",
     "needs-vs-wants",
     "understanding-bank-statements",
     "what-does-filing-taxes-mean",

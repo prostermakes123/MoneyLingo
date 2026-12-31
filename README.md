@@ -29,6 +29,7 @@ No environment variables are needed. To open every lesson on a test site, set `N
 - `src/content/desk.ts`: the people, papers and 2026 tax numbers in "The Tax Desk", a stop in "Tax Time". Its rules are in `src/lib/desk.ts`.
 - `src/content/time-machine.ts`: the accounts, prices and ages in "Time Machine", a stop in "Set Some Aside". Its rules are in `src/lib/time-machine.ts`.
 - `src/content/debts.ts`: debts, offers and surprises in "Debt Monsters", a stop in "Borrow Smart". Its rules are in `src/lib/debts.ts`.
+- `src/content/storm-season.ts`: the coverage, prices and events in "Storm Season", a stop in "Protect It". Its rules are in `src/lib/storm-season.ts`.
 - `src/content/month-events.ts`: the surprises in the Survive the Month game. Its rules are in `src/lib/month.ts`.
 - `scripts/city.mjs`: draws `public/city.svg`, the city behind the lesson path. Run `node scripts/city.mjs` after changing it.
 - `src/content/schema.ts`: the shape every lesson and question must have

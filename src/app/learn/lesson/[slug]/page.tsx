@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
 import { MissingMoney } from "@/components/simulators/case";
 import { DebtMonsters } from "@/components/simulators/debt-monsters";
+import { StormSeason } from "@/components/simulators/storm-season";
 import { TaxDesk } from "@/components/simulators/desk";
 import { PaydaySimulation } from "@/components/simulators/payday";
 import { TimeMachine } from "@/components/simulators/time-machine";
@@ -16,6 +17,7 @@ const simulations: Record<string, typeof WeekSimulation> = {
   "tax-time-simulation-2": TaxDesk,
   "set-some-aside-simulation-2": TimeMachine,
   "credit-debt-simulation-4": DebtMonsters,
+  "protect-it-simulation-1": StormSeason,
 };
 
 // Lessons that aren't written yet have no page.
