@@ -6,6 +6,8 @@ import type { StopState } from "@/lib/progress";
 const STEP = 104;
 const TOP = 72;
 const CENTER = 105;
+/** Two sections of road meet this far down, hidden by the title sign. */
+const JOIN = 32;
 const xs = [70, 122, 150, 118, 66, 100, 138];
 
 const darker = (color: string) => `color-mix(in srgb, ${color} 70%, #142a43)`;
@@ -22,26 +24,35 @@ export function SectionPath({
 }) {
   const { title, stops } = unit.sections[section];
   const height = TOP + STEP * stops.length;
+  // On a unit's page, the first section's road runs out from under the card above it.
+  const lead = stateOf && section === 0 ? 40 : 0;
   const points = [
-    [CENTER, 0],
+    [CENTER, section ? JOIN : 0],
     ...stops.map((_, i) => [xs[i], TOP + i * STEP + STEP / 2]),
     // The road runs on into the next section, except at the end of the unit.
     ...(section < 3 ? [[CENTER, height]] : []),
   ];
   const road = points
     .map(([x, y], i) => {
-      if (i === 0) return `M${x} ${y}`;
+      if (i === 0) return `M${x} ${section ? y : -lead}V${y}`;
       const [px, py] = points[i - 1];
       const mid = (py + y) / 2;
       return `C${px} ${mid} ${x} ${mid} ${x} ${y}`;
     })
-    .join("");
+    .join("")
+    .concat(stateOf && section < 3 ? `V${height + JOIN}` : "");
 
   return (
     <div className="relative mx-auto w-full max-w-sm" style={{ height }}>
-      <svg width="210" height={height} className="absolute left-0 top-0" aria-hidden="true">
-        <path d={road} fill="none" stroke="#203b56" strokeWidth="34" />
-        <path d={road} fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="10 12" opacity=".7" />
+      <svg width="210" height={height} className="absolute left-0 top-0 overflow-visible" aria-hidden="true" fill="none">
+        {/* From the bottom up: shadow, curb, sidewalk, edge lines, asphalt and the center line. */}
+        <path d={road} stroke="#1c3a5c" strokeWidth="54" opacity=".13" transform="translate(6)" />
+        <path d={road} stroke="#cdbf9f" strokeWidth="54" />
+        <path d={road} stroke="#f5eedd" strokeWidth="51" />
+        <path d={road} stroke="#71838f" strokeWidth="40" />
+        <path d={road} stroke="#fff" strokeWidth="34" />
+        <path d={road} stroke="#8496a1" strokeWidth="31" />
+        <path d={road} stroke="#ffd45c" strokeWidth="3" strokeDasharray="12 10" />
       </svg>
       <h3 className="absolute left-0 top-3 rounded-xl border-2 border-line bg-white px-4 py-2 text-base">{title}</h3>
       <ol>

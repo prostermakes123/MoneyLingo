@@ -25,6 +25,7 @@ No environment variables are needed. To open every lesson on a test site, set `N
 - `src/content/payday.ts`: pay, bills and events in the "Payday" simulation. Its rules are in `src/lib/payday.ts`.
 - `src/content/debts.ts`: debts, offers and surprises in "Debt Monsters", a stop in Unit 3. Its rules are in `src/lib/debts.ts`.
 - `src/content/month-events.ts`: the surprises in the Survive the Month game. Its rules are in `src/lib/month.ts`.
+- `scripts/city.mjs`: draws `public/city.svg`, the city behind the lesson path. Run `node scripts/city.mjs` after changing it.
 - `src/content/schema.ts`: the shape every lesson and question must have
 
 Progress lives in the browser's local storage (`src/lib/progress.ts`), keyed by lesson slug, so don't change a slug after release.

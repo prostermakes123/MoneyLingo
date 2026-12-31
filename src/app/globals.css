@@ -62,6 +62,33 @@
     background: #fff;
   }
 
+  /* The city behind the lesson path, drawn by scripts/city.mjs. Smaller on phones, so its edges still show. */
+  .city {
+    background:
+      linear-gradient(var(--color-ground), transparent 18rem),
+      url("/city.svg") calc(50% + 10px) 0 / 1716px auto repeat-y #eef6ea;
+  }
+  @media (min-width: 40rem) {
+    .city {
+      background-position: 0 0, center top;
+      background-size: auto, 2640px auto;
+    }
+  }
+  /* Wider screens than the picture fade out to its ground color. */
+  @media (min-width: 2640px) {
+    .city {
+      background:
+        linear-gradient(var(--color-ground), transparent 18rem),
+        linear-gradient(90deg, #e9eeea calc(50% - 1320px), transparent calc(50% - 1000px) calc(50% + 1000px), #e9eeea calc(50% + 1320px)),
+        url("/city.svg") center top / 2640px auto repeat-y #e9eeea;
+    }
+  }
+  @media (prefers-contrast: more) {
+    .city {
+      background: none;
+    }
+  }
+
   /* The pressable look: a solid lower edge that flattens when pushed. */
   .btn {
     display: inline-flex;
