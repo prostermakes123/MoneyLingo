@@ -335,7 +335,7 @@ export const section2: Section = {
         ],
         vocabulary: [
           { term: "Asset", meaning: "Something you own that has value." },
-          { term: "Liability", meaning: "Being legally responsible for harm to someone else." },
+          { term: "Liability", meaning: "Something you owe, such as a loan or a card balance." },
           { term: "Net worth", meaning: "What you own minus what you owe." },
           { term: "Balance sheet", meaning: "A list of assets and liabilities at one point in time." },
         ],

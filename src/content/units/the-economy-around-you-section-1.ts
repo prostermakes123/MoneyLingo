@@ -95,11 +95,11 @@ export const section1: Section = {
             prompt: "Why would a cow make poor money?",
             choices: [
               { text: "Nobody would want one", why: "Cows are useful, and some societies did use cattle to pay for things. The trouble is spending one." },
-              { text: "Cows have no value", why: "They have plenty of value. They're just hard to spend." },
-              { text: "Cows are too common in most places", why: "How common they are isn't the main issue here." },
               { text: "You can't easily split or carry it", why: "Good money is divisible and portable. You can't get change for half a cow." },
+              { text: "Cows are too common in most places", why: "How common they are isn't the main issue here." },
+              { text: "Cows have no value", why: "They have plenty of value. They're just hard to spend." },
             ],
-            answer: 3,
+            answer: 1,
           },
           {
             id: "history-money-2",
@@ -390,10 +390,10 @@ export const section1: Section = {
       choices: [
         { text: "Durable", why: "Durable means it lasts a long time." },
         { text: "Hard to fake", why: "That's about stopping counterfeits, not making change." },
-        { text: "Portable", why: "Portable means it's easy to carry." },
         { text: "Divisible", why: "Divisible money splits into smaller amounts, so you can pay the exact price." },
+        { text: "Portable", why: "Portable means it's easy to carry." },
       ],
-      answer: 3,
+      answer: 2,
     },
     {
       id: "u1c1-5",

@@ -458,10 +458,10 @@ export const section2: Section = {
       choices: [
         { text: "$240", why: "That's her gross pay: 15 × $16. The $28 still has to come out." },
         { text: "$268", why: "Deductions are subtracted from gross pay, not added." },
-        { text: "$28", why: "That's the deductions. Net pay is what's left." },
         { text: "$212", why: "Gross is 15 × $16 = $240, and $240 − $28 = $212." },
+        { text: "$28", why: "That's the deductions. Net pay is what's left." },
       ],
-      answer: 3,
+      answer: 2,
     },
     {
       id: "u1c2-6",

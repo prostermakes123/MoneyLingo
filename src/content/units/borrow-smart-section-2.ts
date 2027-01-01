@@ -26,7 +26,7 @@ export const section2: Section = {
         vocabulary: [
           { term: "Credit bureau", meaning: "A company that collects records of how people borrow and repay." },
           { term: "Credit report", meaning: "A detailed record of your credit accounts and payments." },
-          { term: "Dispute", meaning: "Telling your bank that a charge is wrong and asking it to look into it." },
+          { term: "Dispute", meaning: "Telling a credit bureau that something on your report is wrong and asking it to look into it." },
           { term: "Collections", meaning: "Debts that were handed to a company that tries to collect them." },
         ],
         warmUp: {

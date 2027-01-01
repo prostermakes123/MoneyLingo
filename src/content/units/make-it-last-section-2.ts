@@ -263,10 +263,10 @@ export const section2: Section = {
             choices: [
               { text: "Nothing, because a budget can't change", why: "A plan built on the old income no longer works." },
               { text: "Throw it out until things settle", why: "This is when a plan helps most." },
-              { text: "Double your spending to use it up", why: "With less coming in, spending more makes the gap bigger." },
               { text: "Update it to match the lower income", why: "Budgets are meant to change. Adjusting early gives you more choices." },
+              { text: "Double your spending to use it up", why: "With less coming in, spending more makes the gap bigger." },
             ],
-            answer: 3,
+            answer: 2,
           },
           {
             id: "first-budget-3",

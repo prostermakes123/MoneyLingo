@@ -118,7 +118,7 @@ export const rideStops: RideStop[] = [
     text: "One small company makes robot dogs. Your fund has been climbing back too, but nobody posts about that.",
     choices: [
       { act: "chase", text: "Move everything into Robo Pets", why: "People lose interest in robot dogs, and the stock falls 60%. You go back to your fund with what's left.", miss: "chase" },
-      { act: "wait", text: "Stop adding, and wait for the next drop to buy", why: "The next drop takes more than six years. Even then, the price is higher than it is today.", miss: "stay" },
+      { act: "wait", text: "Stop adding, and wait for the next drop to buy", why: "The next big drop takes about six years. Even then, the price is higher than it is today.", miss: "stay" },
       keep("By the time a stock is famous for tripling, the people who tripled their money bought it long ago. Robo Pets falls 60% within a year."),
     ],
   },

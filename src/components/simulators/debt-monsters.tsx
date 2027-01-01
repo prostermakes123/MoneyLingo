@@ -79,7 +79,7 @@ function Monster({ id, battle, move }: { id: DebtId; battle: Battle; move: (next
           <button
             type="button"
             disabled={!most}
-            aria-label={most ? `Pay ${dollars(most)}, the most you can, to ${name}` : `Nothing more to pay to ${name}`}
+            aria-label={most ? `Max: pay ${dollars(most)} to ${name}` : `Max: nothing more to pay to ${name}`}
             onClick={() => move(hit(battle, id, most))}
             className="btn btn-quiet px-1"
           >

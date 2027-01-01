@@ -103,7 +103,7 @@ export const section2: Section = {
           "Common credits include the Child Tax Credit, the Earned Income Tax Credit for people with low to moderate pay, and the American Opportunity Tax Credit for college costs. Rules change, so check IRS.gov. Never spend money just for a deduction: spending $100 to save $12 leaves you $88 poorer.",
         ],
         vocabulary: [
-          { term: "Deduction", meaning: "Money taken out of your pay, such as for taxes or insurance." },
+          { term: "Deduction", meaning: "On a tax return, an amount that comes off the income you're taxed on." },
           { term: "Itemize", meaning: "To list your own deductible costs instead of taking the standard deduction." },
           { term: "Tax credit", meaning: "An amount taken straight off the tax you owe." },
           { term: "Refundable credit", meaning: "A credit you can get as a refund even if you owe no tax." },

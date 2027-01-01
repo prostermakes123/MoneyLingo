@@ -203,7 +203,7 @@ export const section1: Section = {
           "Watch the time. Six months is 0.5 of a year. And the formula gives only the interest, so add the principal back to get the total: $560. Most savings accounts have a variable rate, which the bank can change. The rates in these lessons are made up to keep the math clear.",
         ],
         vocabulary: [
-          { term: "Interest", meaning: "Money a bank pays you for keeping your savings there." },
+          { term: "Interest", meaning: "The price of using someone else's money. You earn it when you save and pay it when you borrow." },
           { term: "Principal", meaning: "The amount you first save or borrow, before any interest." },
           { term: "Simple interest", meaning: "Interest worked out on the principal only." },
           { term: "Variable rate", meaning: "An interest rate that can change over time." },
