@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LessonPlayer } from "@/components/lesson-player";
 import { MissingMoney } from "@/components/simulators/case";
+import { CreditClimb } from "@/components/simulators/credit-climb";
 import { DebtMonsters } from "@/components/simulators/debt-monsters";
 import { StormSeason } from "@/components/simulators/storm-season";
 import { TaxDesk } from "@/components/simulators/desk";
@@ -20,6 +21,7 @@ const simulations: Record<string, typeof WeekSimulation> = {
   "saving-banking-simulation-2": MissingMoney,
   "tax-time-simulation-2": TaxDesk,
   "set-some-aside-simulation-2": TimeMachine,
+  "borrow-smart-simulation-2": CreditClimb,
   "credit-debt-simulation-4": DebtMonsters,
   "protect-it-simulation-1": StormSeason,
   "after-graduation-simulation-1": TwoLives,

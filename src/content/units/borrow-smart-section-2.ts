@@ -291,6 +291,7 @@ export const section2: Section = {
       },
     },
   ],
+  simulation: { slug: "borrow-smart-simulation-2", title: "Credit Climb" },
   checkpoint: [
     {
       id: "u3c2-1",

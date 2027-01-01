@@ -28,6 +28,7 @@ No environment variables are needed. To open every lesson on a test site, set `N
 - `src/content/case.ts`: the clues, statement and suspects in "The Missing $83", a stop in "Bank It". Its rules are in `src/lib/case.ts`.
 - `src/content/desk.ts`: the people, papers and 2026 tax numbers in "The Tax Desk", a stop in "Tax Time". Its rules are in `src/lib/desk.ts`.
 - `src/content/time-machine.ts`: the accounts, prices and ages in "Time Machine", a stop in "Set Some Aside". Its rules are in `src/lib/time-machine.ts`.
+- `src/content/credit-climb.ts`: the holds, credit report and ledges in "Credit Climb", a stop in "Borrow Smart". Its rules are in `src/lib/credit-climb.ts`.
 - `src/content/debts.ts`: debts, offers and surprises in "Debt Monsters", a stop in "Borrow Smart". Its rules are in `src/lib/debts.ts`.
 - `src/content/storm-season.ts`: the coverage, prices and events in "Storm Season", a stop in "Protect It". Its rules are in `src/lib/storm-season.ts`.
 - `src/content/dont-panic.ts`: the market, funds and headlines in "Don't Panic", a stop in "Grow It". Its rules are in `src/lib/dont-panic.ts`.

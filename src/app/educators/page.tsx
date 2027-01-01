@@ -23,7 +23,7 @@ export default function EducatorsPage() {
           Each unit is split into sections of related lessons. Most sections end in a checkpoint, and each unit ends in a
           practical challenge or a final checkpoint. Some units also have a longer simulation that puts the lessons to
           use: a month of paychecks, a first week on your own, a detective case about a bank statement, a day at a
-          tax desk, a time machine for savings, a debt payoff
+          tax desk, a time machine for savings, a climb up a credit score wall, a debt payoff
           battle, a stormy year of insurance claims, twins on two career paths, a first apartment, a week running a stock exchange and a roller coaster ride through the market. Students can retry anything and see why each answer is right or wrong.
         </p>
         <p className="mt-6">
