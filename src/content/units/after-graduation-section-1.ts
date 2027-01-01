@@ -543,6 +543,7 @@ export const section1: Section = {
       },
     },
   ],
+  simulation: { slug: "after-graduation-simulation-1", title: "Two Lives" },
   checkpoint: [
     {
       id: "u6c1-1",

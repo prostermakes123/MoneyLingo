@@ -9,6 +9,7 @@ import { MoveIn } from "@/components/simulators/move-in";
 import { OpenMarket } from "@/components/simulators/open-market";
 import { PaydaySimulation } from "@/components/simulators/payday";
 import { TimeMachine } from "@/components/simulators/time-machine";
+import { TwoLives } from "@/components/simulators/two-lives";
 import { WeekSimulation } from "@/components/simulators/week";
 import { path, stopContent, stops } from "@/content";
 
@@ -20,6 +21,7 @@ const simulations: Record<string, typeof WeekSimulation> = {
   "set-some-aside-simulation-2": TimeMachine,
   "credit-debt-simulation-4": DebtMonsters,
   "protect-it-simulation-1": StormSeason,
+  "after-graduation-simulation-1": TwoLives,
   "your-own-place-simulation-2": MoveIn,
   "grow-it-simulation-1": OpenMarket,
 };

@@ -24,7 +24,7 @@ export default function EducatorsPage() {
           practical challenge or a final checkpoint. Some units also have a longer simulation that puts the lessons to
           use: a month of paychecks, a first week on your own, a detective case about a bank statement, a day at a
           tax desk, a time machine for savings, a debt payoff
-          battle, a stormy year of insurance claims, a first apartment and a week running a stock exchange. Students can retry anything and see why each answer is right or wrong.
+          battle, a stormy year of insurance claims, twins on two career paths, a first apartment and a week running a stock exchange. Students can retry anything and see why each answer is right or wrong.
         </p>
         <p className="mt-6">
           <Link href="/curriculum" className="btn btn-primary">Read the full curriculum</Link>

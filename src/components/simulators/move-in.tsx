@@ -1,13 +1,13 @@
 "use client";
 
 import { Camera, Check, Flag } from "lucide-react";
-import { type ReactNode, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { ProgressBar } from "@/components/progress-bar";
 import type { PathUnit, Stop } from "@/content";
 import { charges, CUSHION, homes, type ItemId, items, lease, order, type PlaceId, ROOM_IN_BUDGET, SAVED, type SpotId, spots } from "@/content/move-in";
 import { dollars } from "@/lib/finance";
 import { answerOrder, buy, cashLeft, checkOut, choose, dispute, donePhotos, flag, type Move, moveGoals, moveOut, newMove, settled, sign, snap, stepCount, stepNumber } from "@/lib/move-in";
-import { Goals, Lines, Simulation } from "./simulation";
+import { Goals, Lines, Marks, Simulation } from "./simulation";
 
 const ids = <T extends string>(record: Record<T, unknown>) => Object.keys(record) as T[];
 
@@ -97,25 +97,6 @@ function Street({ move }: { move: Move }) {
       <path fill="#8b97a3" d="M0 132h360v18H0z" />
       <path stroke="#fff" strokeWidth="2" strokeDasharray="14 10" d="M0 142h360" />
     </svg>
-  );
-}
-
-/** A list you mark things on. The icon says it's marked, so it isn't only the color. */
-function Marks({ rows, icon: Icon }: { rows: { key: string; on: boolean; mark: () => void; body: ReactNode; end?: string }[]; icon: typeof Flag }) {
-  return (
-    <ul className="mt-5 grid gap-3">
-      {rows.map(({ key, on, mark, body, end }) => (
-        <li key={key}>
-          <button type="button" aria-pressed={on} onClick={mark} className="choice w-full gap-3 text-left">
-            <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-lg border-2 ${on ? "border-navy bg-navy text-white" : "border-line"}`}>
-              {on && <Icon className="size-4" />}
-            </span>
-            <span className="min-w-0 flex-1">{body}</span>
-            {end && <strong className="text-navy">{end}</strong>}
-          </button>
-        </li>
-      ))}
-    </ul>
   );
 }
 

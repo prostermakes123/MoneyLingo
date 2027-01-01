@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Circle, X } from "lucide-react";
+import { Check, Circle, type LucideIcon, X } from "lucide-react";
 import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Penny } from "@/components/penny";
@@ -52,6 +52,25 @@ export function Lines({ rows }: { rows: [name: string, value: string][] }) {
   );
 }
 
+/** A list you mark things on. The icon says it's marked, so it isn't only the color. */
+export function Marks({ rows, icon: Icon }: { rows: { key: string; on: boolean; mark: () => void; body: ReactNode; end?: string }[]; icon: LucideIcon }) {
+  return (
+    <ul className="mt-5 grid gap-3">
+      {rows.map(({ key, on, mark, body, end }) => (
+        <li key={key}>
+          <button type="button" aria-pressed={on} onClick={mark} className="choice w-full gap-3 text-left">
+            <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-lg border-2 ${on ? "border-navy bg-navy text-white" : "border-line"}`}>
+              {on && <Icon className="size-4" />}
+            </span>
+            <span className="min-w-0 flex-1">{body}</span>
+            {end && <strong className="text-navy">{end}</strong>}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * A simulation stop, which comes before a checkpoint or unit challenge: the goals, the game, then how it went.
  * Meeting every goal passes it. A reload starts the game again.
@@ -72,7 +91,7 @@ export function Simulation<Game extends { over: boolean }>({
   intro: string;
   /** When the goals have to be met. */
   by: string;
-  span: "week" | "month" | "battle" | "case" | "day" | "trip" | "year";
+  span: "week" | "month" | "battle" | "case" | "day" | "trip" | "year" | "story";
   fresh: () => Game;
   goals: (game: Game) => Goal[];
   report: (game: Game) => ReactNode;
@@ -133,7 +152,7 @@ export function Simulation<Game extends { over: boolean }>({
           <div className="flex items-center gap-5">
             <Penny mood={passed(game) ? "happy" : "thinking"} className="size-20 shrink-0" />
             <h2 ref={heading} tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
-              {passed(game) ? ({ week: "You ran the whole week", month: "You ran the whole month", battle: "You won the battle", case: "Case closed", day: "You ran the whole day", trip: "You fixed the future", year: "You made it through the year" }[span]) : "Not quite there yet"}
+              {passed(game) ? ({ week: "You ran the whole week", month: "You ran the whole month", battle: "You won the battle", case: "Case closed", day: "You ran the whole day", trip: "You fixed the future", year: "You made it through the year", story: "You gave them both a strong start" }[span]) : "Not quite there yet"}
             </h2>
           </div>
           <div className="mt-6"><Goals goals={goals(game)} review /></div>
