@@ -496,6 +496,7 @@ export const section2: Section = {
       },
     },
   ],
+  simulation: { slug: "your-own-place-simulation-2", title: "Move-In Day" },
   checkpoint: [
     {
       id: "u6c2-6",

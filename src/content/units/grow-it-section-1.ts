@@ -497,6 +497,7 @@ export const section1: Section = {
       },
     },
   ],
+  simulation: { slug: "grow-it-simulation-1", title: "Open the Market" },
   checkpoint: [
     {
       id: "u4c1-1",

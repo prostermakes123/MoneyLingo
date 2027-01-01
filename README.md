@@ -30,6 +30,8 @@ No environment variables are needed. To open every lesson on a test site, set `N
 - `src/content/time-machine.ts`: the accounts, prices and ages in "Time Machine", a stop in "Set Some Aside". Its rules are in `src/lib/time-machine.ts`.
 - `src/content/debts.ts`: debts, offers and surprises in "Debt Monsters", a stop in "Borrow Smart". Its rules are in `src/lib/debts.ts`.
 - `src/content/storm-season.ts`: the coverage, prices and events in "Storm Season", a stop in "Protect It". Its rules are in `src/lib/storm-season.ts`.
+- `src/content/move-in.ts`: the apartments, lease, room and prices in "Move-In Day", a stop in "A Place of Your Own". Its rules are in `src/lib/move-in.ts`.
+- `src/content/open-market.ts`: the companies, news and orders in "Open the Market", a stop in "Grow It". Its rules are in `src/lib/open-market.ts`.
 - `src/content/month-events.ts`: the surprises in the Survive the Month game. Its rules are in `src/lib/month.ts`.
 - `scripts/city.mjs`: draws `public/city.svg`, the city behind the lesson path. Run `node scripts/city.mjs` after changing it.
 - `src/content/schema.ts`: the shape every lesson and question must have
