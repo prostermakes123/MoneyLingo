@@ -368,7 +368,7 @@ export const section1: Section = {
         explanation: [
           "A student loan has to be repaid, even if you don't finish or can't find a job in your field. Look at grants, scholarships and savings first. Then look at federal loans, which have fixed rates, usually need no cosigner, and offer payments based on income. Private loans depend on credit and usually offer less help.",
           "With a subsidized loan, the government covers the interest while you're in school at least half-time. With an unsubsidized loan, it starts right away. A $5,000 loan at 6.5% adds about $325 a year, and unpaid interest can be added to what you owe.",
-          "Borrow $27,000 at 6.5% over 10 years, and you'd pay about $307 a month and $36,800 in all. A common guide is to keep your total borrowing below your expected first-year pay. Loan limits and repayment plans changed in July 2026, so check StudentAid.gov. If a payment is ever too much, contact your loan servicer before you miss it.",
+          "Borrow $24,000 at 6.5% over 10 years, and you'd pay about $273 a month and $32,700 in all. A common guide is to keep your total borrowing below your expected first-year pay. Loan limits and repayment plans changed in July 2026, so check StudentAid.gov. If a payment is ever too much, contact your loan servicer before you miss it.",
         ],
         vocabulary: [
           { term: "Subsidized loan", meaning: "A federal loan that doesn't build interest while you're in school." },
