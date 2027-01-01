@@ -5,6 +5,7 @@ import { MissingMoney } from "@/components/simulators/case";
 import { DebtMonsters } from "@/components/simulators/debt-monsters";
 import { StormSeason } from "@/components/simulators/storm-season";
 import { TaxDesk } from "@/components/simulators/desk";
+import { DontPanic } from "@/components/simulators/dont-panic";
 import { MoveIn } from "@/components/simulators/move-in";
 import { OpenMarket } from "@/components/simulators/open-market";
 import { PaydaySimulation } from "@/components/simulators/payday";
@@ -24,6 +25,7 @@ const simulations: Record<string, typeof WeekSimulation> = {
   "after-graduation-simulation-1": TwoLives,
   "your-own-place-simulation-2": MoveIn,
   "grow-it-simulation-1": OpenMarket,
+  "grow-it-simulation-2": DontPanic,
 };
 
 // Lessons that aren't written yet have no page.

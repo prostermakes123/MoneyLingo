@@ -29,6 +29,7 @@ test("each simulation sits right after the lessons it uses, and slugs are unique
     ["When a Purchase Goes Wrong", "Move-In Day", "Checkpoint 2"],
     ["Your Stuff, Your Landlord's Building", "Storm Season", "Checkpoint 1"],
     ["Lend to a Company or a Government", "Open the Market", "Checkpoint 1"],
+    ["Your Brain on a Bad Market Day", "Don't Panic", "Checkpoint 2"],
   ]);
 });
 
@@ -52,6 +53,7 @@ test("stops that moved keep the slugs that saved progress is stored under", () =
     "after-graduation-simulation-1",
     "your-own-place-simulation-2",
     "grow-it-simulation-1",
+    "grow-it-simulation-2",
     "needs-vs-wants",
     "understanding-bank-statements",
     "what-does-filing-taxes-mean",
